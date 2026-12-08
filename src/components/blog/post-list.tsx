@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
-import { formatDate } from "@/lib/markdown";
+import { formatDate } from "@/lib/format";
 import { TagBadge } from "./tag-badge";
 
 // The quest log: one entry per post, newest first.
 export function PostList({ posts }: { posts: PostMeta[] }) {
   if (posts.length === 0)
     return <p className="text-muted-foreground">No posts yet. The first one is on its way.</p>;
+  // (Rendered on the server and inside the client-side search; keep imports browser-safe.)
   return (
     <ul className="border-t">
       {posts.map((post) => (

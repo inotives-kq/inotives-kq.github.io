@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { badgeVariants } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { tagSlug } from "@/lib/posts";
+import { tagSlug } from "@/lib/format";
 
 export function TagBadge({ tag, count }: { tag: string; count?: number }) {
   return (

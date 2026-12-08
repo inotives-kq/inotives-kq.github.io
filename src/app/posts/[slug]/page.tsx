@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/posts";
-import { formatDate } from "@/lib/markdown";
+import { formatDate } from "@/lib/format";
 import { TagBadge } from "@/components/blog/tag-badge";
 import { SwordDivider } from "@/components/site/ornaments";
 
