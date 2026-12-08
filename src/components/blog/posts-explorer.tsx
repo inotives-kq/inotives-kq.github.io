@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { SearchIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, SearchIcon, XIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { PostMeta } from "@/lib/posts";
 import { dayKey, formatDate, tagSlug } from "@/lib/format";
 import { Input } from "@/components/ui/input";
@@ -10,6 +11,9 @@ import { PostHeatmap } from "./post-heatmap";
 import { TagBadge } from "./tag-badge";
 
 type IndexEntry = { slug: string; text: string };
+
+// Tags arrive sorted by post count; only the most used show until expanded.
+const TOP_TAGS = 10;
 
 const normalize = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 
@@ -41,6 +45,7 @@ export function PostsExplorer({
 }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
+  const [showAllTags, setShowAllTags] = useState(false);
   const [day, setDay] = useState<string | null>(null);
   const [index, setIndex] = useState<Map<string, string> | null>(null);
   const loading = useRef(false);
@@ -130,10 +135,25 @@ export function PostsExplorer({
       {tags.length > 0 && (
         <div className="mt-8">
           <h2 className="mb-3 text-xl">Tags</h2>
-          <div className="flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <TagBadge key={t.tag} tag={t.tag} count={t.count} active={tag === t.tag} onSelect={toggleTag} />
-            ))}
+          <div id="post-tags" className="flex flex-wrap items-center gap-2">
+            {tags
+              // Collapsed: the top tags, plus the selected one if it's further down.
+              .filter((t, i) => showAllTags || i < TOP_TAGS || t.tag === tag)
+              .map((t) => (
+                <TagBadge key={t.tag} tag={t.tag} count={t.count} active={tag === t.tag} onSelect={toggleTag} />
+              ))}
+            {tags.length > TOP_TAGS && (
+              <button
+                type="button"
+                aria-expanded={showAllTags}
+                aria-controls="post-tags"
+                onClick={() => setShowAllTags((v) => !v)}
+                className="inline-flex h-6 items-center gap-1 rounded-md px-2 font-heading text-[0.8rem] text-primary hover:bg-accent"
+              >
+                {showAllTags ? "Show fewer tags" : `Show all ${tags.length} tags`}
+                <ChevronDownIcon aria-hidden className={cn("size-3.5 transition-transform", showAllTags && "rotate-180")} />
+              </button>
+            )}
           </div>
         </div>
       )}
