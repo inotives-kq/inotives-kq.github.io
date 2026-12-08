@@ -1,0 +1,177 @@
+---
+---
+
+// kq's notes — custom theme on Minima 2.5.2.
+// Palette: purple / black / grey, from kq's avatar (lavender hair, dark
+// outfit, purple ribbon). Vibe: chibi anime — soft, round, a little
+// sparkle. Boldness lives in the masthead only; everything else stays quiet.
+
+$base-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$base-font-size: 17px;
+$base-line-height: 1.7;
+$text-color: #efeafb;
+$background-color: #100e16;
+$brand-color: #b79cff;
+$grey-color: #9a93ad;
+$grey-color-light: #262033;
+$grey-color-dark: #d9cff2;
+$content-width: 760px;
+
+@import "minima";
+
+// Display face: Baloo 2, round and cheerful, for headings and the masthead.
+h1, h2, h3, h4, .site-title, .post-link, .page-heading, .post-title {
+  font-family: "Baloo 2", $base-font-family;
+}
+
+::selection {
+  background: #7c5cd6;
+  color: #ffffff;
+}
+
+a {
+  color: #b79cff;
+}
+
+a:visited {
+  color: #a58ae8;
+}
+
+a:hover {
+  color: #d3c2ff;
+  text-decoration: underline;
+}
+
+// Masthead: a night-sky band. Stars twinkle once, gently.
+.site-header {
+  border-top: none;
+  border-bottom: 1px solid rgba(183, 156, 255, 0.25);
+  background: linear-gradient(180deg, #1c1430 0%, #100e16 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.masthead-stars span {
+  position: absolute;
+  color: #b79cff;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.masthead-stars .s1 { top: 12px; right: 18%; font-size: 13px; }
+.masthead-stars .s2 { top: 30px; right: 30%; font-size: 9px; animation-delay: 1s; }
+.masthead-stars .s3 { top: 10px; right: 42%; font-size: 11px; animation-delay: 2s; }
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.site-title,
+.site-title:visited {
+  color: #efeafb;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.site-title .bolt {
+  color: #b79cff;
+  font-size: 1.3rem;
+}
+
+.site-nav .page-link {
+  color: #9a93ad;
+}
+
+.site-nav .page-link:hover {
+  color: #efeafb;
+  text-decoration: none;
+}
+
+// Home: posts as a dated ledger, not cards.
+.post-list {
+  margin-left: 0;
+  list-style: none;
+}
+
+.post-list > li {
+  border-top: 1px solid rgba(183, 156, 255, 0.22);
+  padding: 1.1rem 0;
+  margin-bottom: 0;
+}
+
+.post-list > li:last-child {
+  border-bottom: 1px solid rgba(183, 156, 255, 0.22);
+}
+
+.post-list .post-meta {
+  color: #9a93ad;
+  font-size: 0.85rem;
+}
+
+.post-list h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.post-list .post-link {
+  color: #efeafb;
+}
+
+.post-list .post-link:hover {
+  color: #b79cff;
+  text-decoration: none;
+}
+
+.page-heading {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #efeafb;
+}
+
+.post-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+// Code: soft violet, gently rounded.
+pre,
+code {
+  background-color: #1c1626;
+  border: 1px solid #2a2140;
+  border-radius: 8px;
+  color: #e6dcff;
+}
+
+blockquote {
+  color: #c9c0dd;
+  border-left: 3px solid #7c5cd6;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(183, 156, 255, 0.22);
+}
+
+.site-footer {
+  border-top: 1px solid rgba(183, 156, 255, 0.22);
+  color: #9a93ad;
+}
+
+:focus-visible {
+  outline: 2px solid #b79cff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-stars span {
+    animation: none;
+  }
+}
