@@ -45,9 +45,14 @@ src/lib/              post loading, Markdown rendering, site config
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:3000, drafts visible
-pnpm build    # static site in out/
+pnpm dev      # http://localhost:3000, live reload, drafts visible
+pnpm preview  # build, then serve out/ at http://localhost:4173
+pnpm serve    # serve the existing out/ without rebuilding
 ```
+
+`pnpm preview` is the check before pushing: it serves the exact files GitHub
+Pages will get, with the same trailing-slash redirects and 404 page. Drafts are
+left out, as in production. Set `PORT` to use another port.
 
 Add shadcn components with `pnpm dlx shadcn@latest add <component>`.
 
