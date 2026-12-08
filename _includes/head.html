@@ -5,6 +5,29 @@
   <meta name="theme-color" content="#100e16">
   {%- seo -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* shadcn-style tokens, in the site's purple/black/grey palette.
+       Preflight is deliberately left out so Minima's styles keep working. */
+    @import "tailwindcss/theme.css" layer(theme);
+    @import "tailwindcss/utilities.css" layer(utilities);
+
+    @theme {
+      --color-paper: #100e16;
+      --color-ink: #efeafb;
+      --color-lavender: #b79cff;
+      --color-ribbon: #7c5cd6;
+      --color-muted: #9a93ad;
+      --color-mist: #d9cff2;
+      --color-line: #262033;
+      --color-card: #18121f;
+      --font-display: "Baloo 2", "Inter", sans-serif;
+      --font-sans: "Inter", sans-serif;
+      --radius-lg: 0.625rem;
+      --radius-md: calc(0.625rem - 2px);
+      --radius-sm: calc(0.625rem - 4px);
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
