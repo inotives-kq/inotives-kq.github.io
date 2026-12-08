@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SearchIcon, XIcon } from "lucide-react";
 import type { PostMeta } from "@/lib/posts";
-import { dayKey, formatDate } from "@/lib/format";
+import { dayKey, formatDate, tagSlug } from "@/lib/format";
 import { Input } from "@/components/ui/input";
 import { PostList } from "./post-list";
 import { PostHeatmap } from "./post-heatmap";
+import { TagBadge } from "./tag-badge";
 
 type IndexEntry = { slug: string; text: string };
 
@@ -29,14 +30,17 @@ function score(post: PostMeta, words: string[], text: string | undefined) {
 
 export function PostsExplorer({
   posts,
+  tags,
   perDay,
   today,
 }: {
   posts: PostMeta[];
+  tags: { tag: string; count: number }[];
   perDay: Record<string, number>;
   today: string;
 }) {
   const [query, setQuery] = useState("");
+  const [tag, setTag] = useState<string | null>(null);
   const [day, setDay] = useState<string | null>(null);
   const [index, setIndex] = useState<Map<string, string> | null>(null);
   const loading = useRef(false);
@@ -60,20 +64,24 @@ export function PostsExplorer({
     const params = new URLSearchParams(window.location.search);
     const q = params.get("q");
     const d = params.get("day");
+    const t = params.get("tag");
     /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the URL after hydration */
     if (q) setQuery(q);
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) setDay(d);
+    const known = t && tags.find((x) => tagSlug(x.tag) === t)?.tag;
+    if (known) setTag(known);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [tags]);
 
   // Keep the URL shareable as the filters change.
   useEffect(() => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
+    if (tag) params.set("tag", tagSlug(tag));
     if (day) params.set("day", day);
     const qs = params.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [query, day]);
+  }, [query, tag, day]);
 
   // Press "/" anywhere on the page to jump to the search box.
   useEffect(() => {
@@ -94,7 +102,9 @@ export function PostsExplorer({
   }, [words, loadIndex]);
 
   const results = useMemo(() => {
-    let list = day ? posts.filter((p) => dayKey(p.date) === day) : posts;
+    let list = posts;
+    if (day) list = list.filter((p) => dayKey(p.date) === day);
+    if (tag) list = list.filter((p) => p.tags.includes(tag));
     if (words.length > 0) {
       list = list
         .map((p) => ({ p, s: score(p, words, index?.get(p.slug)) }))
@@ -103,19 +113,32 @@ export function PostsExplorer({
         .map((x) => x.p);
     }
     return list;
-  }, [posts, day, words, index]);
+  }, [posts, tag, day, words, index]);
 
-  const filtered = words.length > 0 || day !== null;
+  const filtered = words.length > 0 || day !== null || tag !== null;
   const clearAll = () => {
     setQuery("");
+    setTag(null);
     setDay(null);
   };
+  const toggleTag = (t: string) => setTag((cur) => (cur === t ? null : t));
 
   return (
     <>
       <PostHeatmap counts={perDay} end={today} selected={day} onSelect={setDay} />
 
-      <div className="mt-8">
+      {tags.length > 0 && (
+        <div className="mt-8">
+          <h2 className="mb-3 text-xl">Tags</h2>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <TagBadge key={t.tag} tag={t.tag} count={t.count} active={tag === t.tag} onSelect={toggleTag} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-6">
         <label htmlFor="post-search" className="sr-only">
           Search posts
         </label>
@@ -148,6 +171,7 @@ export function PostsExplorer({
               <>
                 <span className="font-bold text-foreground tabular-nums">{results.length}</span> of{" "}
                 <span className="tabular-nums">{posts.length}</span> {posts.length === 1 ? "post" : "posts"}
+                {tag && <> tagged {tag}</>}
                 {day && <> from {formatDate(day)}</>}
               </>
             ) : (
@@ -174,10 +198,11 @@ export function PostsExplorer({
         {results.length === 0 && filtered ? (
           <div className="rounded-xl border border-dashed px-5 py-8 text-center text-muted-foreground">
             No posts match{query ? <> &ldquo;{query}&rdquo;</> : null}
-            {day ? <> on {formatDate(day)}</> : null}. Try a shorter word or a tag name.
+            {tag ? <> tagged {tag}</> : null}
+            {day ? <> on {formatDate(day)}</> : null}. Try a shorter word, or clear the filters.
           </div>
         ) : (
-          <PostList posts={results} />
+          <PostList posts={results} onTag={(t) => setTag(t)} />
         )}
       </div>
     </>

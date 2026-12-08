@@ -8,8 +8,8 @@ HTML. Push to `main` and GitHub Actions builds and deploys it.
 ## Two kinds of pages
 
 - **Blog posts** are Markdown. Add `content/posts/YYYY-MM-DD-<slug>.md` and it
-  is served at `/posts/<slug>/`, listed on the home page, its tags, the RSS feed
-  and the sitemap.
+  is served at `/posts/<slug>/`, listed on the home page, the posts page (search,
+  tags and posting heatmap), the RSS feed and the sitemap.
 - **Custom pages** are hand-built React. Add `src/app/<name>/page.tsx` and it is
   served at `/<name>/`. Add it to `customPages` in `src/app/sitemap.ts` too, and
   to `nav` in `src/lib/site.ts` if it belongs in the header.
@@ -37,11 +37,11 @@ Images for a post go in `public/images/posts/<slug>/` and are linked as
 
 ```
 content/posts/        Markdown posts
-public/               static files, copied as-is (mascot, post images)
-src/app/              routes: home, about, posts, tags, feed.xml, sitemap
+public/               static files, copied as-is (logo, mascot, post images)
+src/app/              routes: home, about (profile), posts, feed.xml, sitemap, icon.svg
 src/components/ui/    shadcn components (managed by the shadcn CLI)
 src/components/site/  header, footer, mascot, dialogue box
-src/components/blog/  post list, tag badge
+src/components/blog/  post list, tag badge, search, heatmap
 src/lib/              post loading, Markdown rendering, site config
 ```
 

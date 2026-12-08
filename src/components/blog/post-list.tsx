@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/format";
 import { TagBadge } from "./tag-badge";
 
 // The quest log: one entry per post, newest first.
-export function PostList({ posts }: { posts: PostMeta[] }) {
+export function PostList({ posts, onTag }: { posts: PostMeta[]; onTag?: (tag: string) => void }) {
   if (posts.length === 0)
     return <p className="text-muted-foreground">No posts yet. The first one is on its way.</p>;
   // (Rendered on the server and inside the client-side search; keep imports browser-safe.)
@@ -29,7 +29,7 @@ export function PostList({ posts }: { posts: PostMeta[] }) {
             {post.tags.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {post.tags.map((t) => (
-                  <TagBadge key={t} tag={t} />
+                  <TagBadge key={t} tag={t} onSelect={onTag} />
                 ))}
               </div>
             )}

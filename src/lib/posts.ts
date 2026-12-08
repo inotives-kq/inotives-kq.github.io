@@ -80,10 +80,6 @@ export function getAllTags(): { tag: string; count: number }[] {
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
-export function getPostsByTag(tag: string) {
-  return getAllPosts().filter((p) => p.tags.includes(tag));
-}
-
 export { tagSlug } from "./format";
 
 // Real numbers for the profile page: published posts and words written
