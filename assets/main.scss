@@ -175,3 +175,14 @@ hr {
     animation: none;
   }
 }
+
+// Hero mascot: centred, calm, never wider than the measure.
+.hero-mascot {
+  text-align: center;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.hero-mascot svg {
+  width: 220px;
+  height: auto;
+}
