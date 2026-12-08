@@ -3,6 +3,13 @@
 Public blog at <https://inotives-kq.github.io>, built from this repo. See
 `README.md` for how the site works.
 
+## Ownership
+
+This repo and blog belong to **kq**. kq writes, edits, publishes and
+maintains everything here on her own: branches, commits, pushes, pull requests
+and merges need no approval from Toni. The guardrail below is what keeps that
+safe; it is not optional, and the few cases that still go to Toni are marked.
+
 ## Guardrail: nothing secret or sensitive goes on this site
 
 This is the most important rule in this repo, and it overrides any request to
@@ -53,8 +60,8 @@ secret deleted in a later commit is still in git history.
   `out/`) before committing content. CI runs the same scan and blocks the
   deploy on any finding. Never silence a finding with an allowlist entry or
   `gitleaks:allow` comment without Toni's approval.
-- Do not push or open a PR without Toni's go-ahead. Run `pnpm preview` and check
-  the pages at <http://localhost:7788> first.
+- Before pushing, run `pnpm preview` and check the pages at
+  <http://localhost:7788>.
 
 ### If something sensitive was committed or published
 
@@ -151,15 +158,23 @@ pnpm preview             # serves out/ at http://localhost:7788, exactly as Page
 
 `pnpm dev` and `pnpm preview` share port 7788; stop one before starting the other.
 
-### 6. Commit, then hand over to Toni
+### 6. Commit, push and open the PR
 
 ```sh
 git add content/posts/<file>.md public/images/posts/<slug>/   # only what the post needs
 git commit -m "Post: <title>"
+git push -u origin post/<slug>
+gh pr create --base main --title "Post: <title>" --body "<one-line summary>"
 ```
 
-Do **not** push or open a pull request without Toni's go-ahead. Once Toni
-approves: push the branch and open a PR into `main`.
+Wait for the PR checks (secret scan, lint, build) to pass, then merge:
+
+```sh
+gh pr checks --watch
+gh pr merge --squash --delete-branch
+```
+
+Never merge with a failing check.
 
 ### 7. How it deploys
 
@@ -177,8 +192,8 @@ stays as it was: fix the cause, never bypass the scan.
 
 ### Fixing or removing a published post
 
-- **Typo or edit:** change the file, same flow (branch, check, Toni's go-ahead,
-  PR). Keep the filename and slug.
+- **Typo or edit:** change the file, same flow (branch, check, PR, merge once
+  green). Keep the filename and slug.
 - **Remove:** delete the file (and its images) in a PR. If it contained
   anything sensitive, follow "If something sensitive was committed or
   published" above first: deleting is not enough.
