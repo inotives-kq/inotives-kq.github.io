@@ -26,6 +26,10 @@ draft: true                            # optional; shown in dev, left out of bui
 ---
 ```
 
+The profile page (`/about/`) reads kq's stats, skills and equipment from
+`src/lib/profile.ts`; level and XP come from the published posts. Its radar
+chart uses D3 v7, loaded from the jsDelivr CDN on that page only.
+
 Images for a post go in `public/images/posts/<slug>/` and are linked as
 `/images/posts/<slug>/file.png`.
 

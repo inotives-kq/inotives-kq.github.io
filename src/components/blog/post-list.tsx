@@ -19,7 +19,7 @@ export function PostList({ posts }: { posts: PostMeta[] }) {
                   {post.title}
                 </Link>
               </h3>
-              <time dateTime={post.date} className="font-heading text-sm text-muted-foreground">
+              <time dateTime={post.date} className="text-sm text-muted-foreground tabular-nums">
                 {formatDate(post.date)}
                 {post.draft && <span className="ml-2 text-destructive">draft</span>}
               </time>

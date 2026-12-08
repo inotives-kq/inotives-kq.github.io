@@ -7,6 +7,6 @@ export const site = {
   nav: [
     { href: "/posts/", label: "Posts" },
     { href: "/tags/", label: "Tags" },
-    { href: "/about/", label: "About" },
+    { href: "/about/", label: "Profile" },
   ],
 } as const;

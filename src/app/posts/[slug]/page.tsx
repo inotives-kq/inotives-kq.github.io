@@ -30,7 +30,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
   return (
     <article>
       <header>
-        <time dateTime={post.date} className="font-heading text-muted-foreground">
+        <time dateTime={post.date} className="text-muted-foreground tabular-nums">
           {formatDate(post.date)}
         </time>
         <h1 className="mt-2 text-[2.5rem] sm:text-[3.1rem]">{post.title}</h1>

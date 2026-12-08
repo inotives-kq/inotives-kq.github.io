@@ -86,3 +86,17 @@ export function getPostsByTag(tag: string) {
 export function tagSlug(tag: string) {
   return tag.replace(/\s+/g, "-");
 }
+
+// Real numbers for the profile page: published posts and words written
+// (prose only; fenced code blocks are not counted).
+export function getWritingStats() {
+  const posts = getAllPosts().filter((p) => !p.draft);
+  let words = 0;
+  for (const file of fs.readdirSync(POSTS_DIR)) {
+    const slug = FILENAME.exec(file)?.[2];
+    if (!slug || !posts.some((p) => p.slug === slug)) continue;
+    const { content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), "utf8"));
+    words += content.replace(/```[\s\S]*?```/g, "").split(/\s+/).filter((w) => /\w/.test(w)).length;
+  }
+  return { posts: posts.length, words };
+}
