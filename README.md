@@ -46,7 +46,7 @@ src/lib/              post loading, Markdown rendering, site config
 ```sh
 pnpm install
 pnpm dev      # http://localhost:3000, live reload, drafts visible
-pnpm preview  # build, then serve out/ at http://localhost:4173
+pnpm preview  # build, then serve out/ at http://localhost:7788
 pnpm serve    # serve the existing out/ without rebuilding
 ```
 

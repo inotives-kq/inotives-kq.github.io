@@ -7,7 +7,7 @@ import path from "node:path";
 import express from "express";
 
 const root = path.resolve(import.meta.dirname, "..", "out");
-const port = Number(process.env.PORT ?? 4173);
+const port = Number(process.env.PORT ?? 7788);
 
 if (!fs.existsSync(path.join(root, "index.html"))) {
   console.error("No build found in out/. Run `pnpm build` first, or use `pnpm preview`.");
