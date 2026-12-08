@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/posts";
 import { formatDate } from "@/lib/markdown";
 import { TagBadge } from "@/components/blog/tag-badge";
-import { Separator } from "@/components/ui/separator";
+import { SwordDivider } from "@/components/site/ornaments";
 
 // One template for every Markdown post. Only slugs known at build time exist.
 export const dynamicParams = false;
@@ -42,9 +42,9 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
           </div>
         )}
       </header>
-      <Separator className="my-8" />
+      <SwordDivider className="my-8" />
       <div className="prose prose-lg prose-kq max-w-[68ch]" dangerouslySetInnerHTML={{ __html: post.html }} />
-      <Separator className="my-10" />
+      <SwordDivider className="my-10" />
       <Link href="/posts/" className="font-heading text-primary hover:underline">
         Back to all posts
       </Link>

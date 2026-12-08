@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mascot } from "@/components/site/mascot";
+import { SwordDivider } from "@/components/site/ornaments";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -26,7 +27,9 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <dl className="mt-12 rounded-xl border bg-card">
+      <SwordDivider className="mt-10" />
+
+      <dl className="mt-10 rounded-xl border bg-card">
         {sheet.map((row) => (
           <div key={row.label} className="grid gap-x-6 gap-y-0.5 border-b px-5 py-4 last:border-b-0 sm:grid-cols-[9rem_1fr]">
             <dt className="font-heading text-primary">{row.label}</dt>
