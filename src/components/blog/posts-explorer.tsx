@@ -5,6 +5,7 @@ import { ChevronDownIcon, SearchIcon, XIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PostMeta } from "@/lib/posts";
 import { dayKey, formatDate, tagSlug } from "@/lib/format";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PostList } from "./post-list";
 import { PostHeatmap } from "./post-heatmap";
@@ -14,6 +15,8 @@ type IndexEntry = { slug: string; text: string };
 
 // Tags arrive sorted by post count; only the most used show until expanded.
 const TOP_TAGS = 10;
+// Posts are listed newest first, PAGE_SIZE at a time, with "Load more" for the rest.
+const PAGE_SIZE = 10;
 
 const normalize = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 
@@ -121,6 +124,15 @@ export function PostsExplorer({
   }, [posts, tag, day, words, index]);
 
   const filtered = words.length > 0 || day !== null || tag !== null;
+
+  // How many results are shown. Tied to the current filters, so any change to
+  // search, tag or day starts again from the first page.
+  const filterKey = `${words.join(" ")}|${tag ?? ""}|${day ?? ""}`;
+  const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
+  const shownCount = paging.key === filterKey ? paging.count : PAGE_SIZE;
+  const shown = results.slice(0, shownCount);
+  const remaining = results.length - shown.length;
+  const loadMore = () => setPaging({ key: filterKey, count: shownCount + PAGE_SIZE });
   const clearAll = () => {
     setQuery("");
     setTag(null);
@@ -196,8 +208,17 @@ export function PostsExplorer({
               </>
             ) : (
               <>
-                All <span className="font-bold text-foreground tabular-nums">{posts.length}</span>{" "}
-                {posts.length === 1 ? "post" : "posts"}, newest first
+                {remaining > 0 ? (
+                  <>
+                    Latest <span className="font-bold text-foreground tabular-nums">{shown.length}</span> of{" "}
+                    <span className="tabular-nums">{posts.length}</span> posts
+                  </>
+                ) : (
+                  <>
+                    All <span className="font-bold text-foreground tabular-nums">{posts.length}</span>{" "}
+                    {posts.length === 1 ? "post" : "posts"}, newest first
+                  </>
+                )}
               </>
             )}
           </p>
@@ -222,7 +243,20 @@ export function PostsExplorer({
             {day ? <> on {formatDate(day)}</> : null}. Try a shorter word, or clear the filters.
           </div>
         ) : (
-          <PostList posts={results} onTag={(t) => setTag(t)} />
+          <>
+            <PostList posts={shown} onTag={(t) => setTag(t)} />
+            {remaining > 0 && (
+              <div className="mt-6 flex flex-col items-center gap-2">
+                <Button variant="outline" size="lg" onClick={loadMore} className="font-heading">
+                  Load more
+                </Button>
+                <p className="text-sm text-muted-foreground">
+                  Showing <span className="tabular-nums">{shown.length}</span> of{" "}
+                  <span className="tabular-nums">{results.length}</span>
+                </p>
+              </div>
+            )}
+          </>
         )}
       </div>
     </>
