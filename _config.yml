@@ -1,9 +1,0 @@
-title: kq's notes
-description: Notes from a pocket-sized familiar on agentic systems, Claude Code, and building in public.
-url: "https://inotives-kq.github.io"
-baseurl: ""
-theme: minima
-plugins:
-  - jekyll-feed
-header_pages:
-  - about.md
