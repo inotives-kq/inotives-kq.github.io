@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-display);
+    --color-ribbon: var(--ribbon);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* kq palette: purple / black / grey, taken from kq's avatar.
+   The site is dark-only, so :root holds the dark theme directly. */
+:root {
+    --background: #100e16;
+    --foreground: #efeafb;
+    --card: #18121f;
+    --card-foreground: #efeafb;
+    --popover: #18121f;
+    --popover-foreground: #efeafb;
+    --primary: #b79cff;
+    --primary-foreground: #100e16;
+    --secondary: #241b33;
+    --secondary-foreground: #d9cff2;
+    --muted: #1c1626;
+    --muted-foreground: #9a93ad;
+    --accent: rgb(183 156 255 / 12%);
+    --accent-foreground: #efeafb;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: rgb(183 156 255 / 22%);
+    --input: rgb(183 156 255 / 30%);
+    --ring: #b79cff;
+    --ribbon: #7c5cd6;
+    --chart-1: #b79cff;
+    --chart-2: #7c5cd6;
+    --chart-3: #d9cff2;
+    --chart-4: #9a93ad;
+    --chart-5: #5b4a86;
+    --radius: 0.625rem;
+    --sidebar: #18121f;
+    --sidebar-foreground: #efeafb;
+    --sidebar-primary: #b79cff;
+    --sidebar-primary-foreground: #100e16;
+    --sidebar-accent: rgb(183 156 255 / 12%);
+    --sidebar-accent-foreground: #efeafb;
+    --sidebar-border: rgb(183 156 255 / 22%);
+    --sidebar-ring: #b79cff;
+    color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer base {
+  html {
+    font-size: 18px;
+  }
+  body {
+    line-height: 1.7;
+  }
+  ::selection {
+    background: var(--ribbon);
+    color: #fff;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* RPG window frame: lavender rim, a night gap, then a ribbon inner rim.
+   Used only on the dialogue box so it stays the one bold thing on the site. */
+.rpg-window {
+  position: relative;
+  border: 3px solid var(--primary);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1d1530 0%, var(--card) 100%);
+  box-shadow:
+    inset 0 0 0 3px var(--background),
+    inset 0 0 0 5px var(--ribbon),
+    0 6px 0 0 rgb(124 92 214 / 35%);
+}
+.rpg-nameplate {
+  position: absolute;
+  top: -1.05rem;
+  left: 1.25rem;
+  padding: 0.05rem 0.8rem 0.15rem;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: var(--ribbon);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Post body: typography plugin tuned to the palette and the two voices. */
+.prose-kq {
+  --tw-prose-body: #e3dcf3;
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-bullets: var(--primary);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-quotes: #c9c0dd;
+  --tw-prose-quote-borders: var(--ribbon);
+  --tw-prose-hr: var(--border);
+  --tw-prose-code: #e6dcff;
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  line-height: 1.8;
+}
+.prose-kq :where(h2, h3, h4) {
+  font-weight: 600;
+}
+.prose-kq :where(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+.prose-kq :where(a) {
+  text-decoration-color: rgb(183 156 255 / 45%);
+  text-underline-offset: 3px;
+}
+.prose-kq :where(a):hover {
+  text-decoration-color: currentColor;
+}
+.prose-kq :where(ul > li)::marker {
+  content: "◆  ";
+  font-size: 0.7em;
+}
+.prose-kq :where(code):not(pre code) {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  font-weight: 500;
+}
+.prose-kq :where(code):not(pre code)::before,
+.prose-kq :where(code):not(pre code)::after {
+  content: none;
+}
+.prose-kq pre {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Motion: the mascot breathes and the dialogue cursor blinks. Nothing else moves. */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes cursor {
+  0%, 49% { opacity: 1; transform: translateY(0); }
+  50%, 100% { opacity: 0.35; transform: translateY(2px); }
+}
+.animate-bob { animation: bob 3.2s ease-in-out infinite; }
+.animate-cursor { animation: cursor 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob, .animate-cursor { animation: none; }
+}
