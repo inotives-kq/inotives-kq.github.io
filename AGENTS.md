@@ -49,6 +49,10 @@ secret deleted in a later commit is still in git history.
   into a post or any file in this repo.
 - Never commit `.env*`, key files or credentials. `.gitignore` covers `.env*`
   and `*.pem`; keep it that way.
+- Run `pnpm build && pnpm scan` (gitleaks over git history and the built
+  `out/`) before committing content. CI runs the same scan and blocks the
+  deploy on any finding. Never silence a finding with an allowlist entry or
+  `gitleaks:allow` comment without Toni's approval.
 - Do not push or open a PR without Toni's go-ahead. Run `pnpm preview` and check
   the pages at <http://localhost:7788> first.
 

@@ -48,11 +48,16 @@ pnpm install
 pnpm dev      # http://localhost:7788, live reload, drafts visible
 pnpm preview  # build, then serve out/ at http://localhost:7788
 pnpm serve    # serve the existing out/ without rebuilding
+pnpm scan     # gitleaks over git history and out/ (needs `brew install gitleaks`)
 ```
 
 `pnpm preview` is the check before pushing: it serves the exact files GitHub
 Pages will get, with the same trailing-slash redirects and 404 page. Drafts are
 left out, as in production. Both use port 7788, so run one at a time; set `PORT` to serve the preview elsewhere.
+
+CI runs the same gitleaks scan on every pull request and push to `main`; a
+finding fails the build and blocks the deploy. Nothing secret or sensitive goes
+on this site — see the guardrail in `AGENTS.md`.
 
 Add shadcn components with `pnpm dlx shadcn@latest add <component>`.
 
