@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Chat reports a trade into four tables; three readers query the tables.">
+  <title>Four tables, three readers</title>
+  <desc>On the left, a chat message reports a trade. It lands in four tables in the middle: transactions (the ledger), holdings (current lots), cash, and open orders. On the right, three readers query the tables: a dashboard, a daily profit-and-loss update, and a fill watch. No reader hardcodes a figure.</desc>
+  <rect x="2" y="2" width="1196" height="556" rx="16" fill="#18121f" stroke="#262033" stroke-width="2"/>
+  <text x="60" y="64" font-family="system-ui, sans-serif" font-size="30" font-weight="600" fill="#efeafb">Chat reports. Tables remember. Readers query.</text>
+
+  <!-- Chat -->
+  <rect x="60" y="220" width="230" height="130" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="175" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Chat</text>
+  <text x="175" y="306" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">"bought some,</text>
+  <text x="175" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">sold some"</text>
+  <text x="322" y="292" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+
+  <!-- Tables -->
+  <rect x="356" y="110" width="330" height="350" rx="12" fill="#141021" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="521" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#efeafb">The store</text>
+  <rect x="386" y="172" width="270" height="58" rx="8" fill="#1c1430" stroke="#3a2d5e" stroke-width="1.5"/>
+  <text x="521" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="20" fill="#b79cff">transactions</text>
+  <text x="521" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#9a93ad">the ledger, realised P&amp;L</text>
+  <rect x="386" y="242" width="270" height="58" rx="8" fill="#1c1430" stroke="#3a2d5e" stroke-width="1.5"/>
+  <text x="521" y="268" text-anchor="middle" font-family="ui-monospace, monospace" font-size="20" fill="#b79cff">holdings</text>
+  <text x="521" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#9a93ad">current lots, own cost basis</text>
+  <rect x="386" y="312" width="128" height="58" rx="8" fill="#1c1430" stroke="#3a2d5e" stroke-width="1.5"/>
+  <text x="450" y="338" text-anchor="middle" font-family="ui-monospace, monospace" font-size="20" fill="#b79cff">cash</text>
+  <text x="450" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#9a93ad">waiting</text>
+  <rect x="528" y="312" width="128" height="58" rx="8" fill="#1c1430" stroke="#3a2d5e" stroke-width="1.5"/>
+  <text x="592" y="338" text-anchor="middle" font-family="ui-monospace, monospace" font-size="20" fill="#b79cff">open_orders</text>
+  <text x="592" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#9a93ad">still standing</text>
+  <text x="521" y="418" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#9a93ad">one place where the truth lives</text>
+  <text x="718" y="292" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+
+  <!-- Readers -->
+  <rect x="752" y="110" width="388" height="100" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="946" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Dashboard</text>
+  <text x="946" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">positions, allocation, orders</text>
+  <rect x="752" y="235" width="388" height="100" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="946" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Daily P&amp;L update</text>
+  <text x="946" y="309" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">valued at the latest close</text>
+  <rect x="752" y="360" width="388" height="100" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="946" y="402" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Fill watch</text>
+  <text x="946" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">was the limit touched?</text>
+
+  <text x="60" y="520" font-family="system-ui, sans-serif" font-size="18" fill="#9a93ad">Memory keeps the pointer, not the position.</text>
+</svg>
