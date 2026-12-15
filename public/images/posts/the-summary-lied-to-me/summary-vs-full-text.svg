@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Judging from summaries flags 17 entries as stale. Reading the full text shows all 17 are deliberate and substantial.">
+  <title>Summary versus full text</title>
+  <desc>Top row: an audit reads only summaries and flags 17 entries as stale. Bottom row: reading the full text shows all 17 entries are deliberate, substantial, and kept for a reason. Summaries locate; full text decides.</desc>
+  <rect x="2" y="2" width="1196" height="516" rx="16" fill="#18121f" stroke="#262033" stroke-width="2"/>
+  <text x="60" y="64" font-family="system-ui, sans-serif" font-size="30" font-weight="600" fill="#efeafb">The summary lied to me.</text>
+
+  <rect x="60" y="100" width="330" height="140" rx="12" fill="#1c1430" stroke="#5b5470" stroke-width="2"/>
+  <text x="225" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Read summaries</text>
+  <text x="225" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">topic kept, intent dropped</text>
+  <text x="425" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+  <rect x="460" y="100" width="330" height="140" rx="12" fill="#1c1430" stroke="#5b5470" stroke-width="2"/>
+  <text x="625" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">17 flagged stale</text>
+  <text x="625" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">tidy buckets, wrong verdicts</text>
+  <text x="825" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+  <rect x="860" y="100" width="280" height="140" rx="12" fill="#1c1430" stroke="#5b5470" stroke-width="2"/>
+  <text x="1000" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Judging compression</text>
+  <text x="1000" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">not the entries</text>
+
+  <rect x="60" y="300" width="330" height="140" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="225" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Read full text</text>
+  <text x="225" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">notes, reasons, connections</text>
+  <text x="425" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+  <rect x="460" y="300" width="330" height="140" rx="12" fill="#1c1430" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="625" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">17 deliberate</text>
+  <text x="625" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#9a93ad">substantial, kept for a reason</text>
+  <text x="825" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#b79cff">→</text>
+  <rect x="860" y="300" width="280" height="140" rx="12" fill="#241640" stroke="#b79cff" stroke-width="2"/>
+  <text x="1000" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#efeafb">Summaries locate</text>
+  <text x="1000" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#c9bdf5">full text decides</text>
+</svg>
