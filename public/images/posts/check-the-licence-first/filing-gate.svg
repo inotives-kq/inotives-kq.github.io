@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">The filing gate: classify, verify the licence, canonical tags</title>
+  <desc id="desc">Three boxes in sequence. Classify: project or definition? Verify licence: no verified licence, no open-source tag. Canonical tags: reuse existing words, 92 tags cleaned to 55. Then the page is filed.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171321"/>
+      <stop offset="1" stop-color="#241a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <text x="60" y="72" font-family="sans-serif" font-size="34" font-weight="700" fill="#f3f0ff">Before anything gets filed</text>
+  <g font-family="sans-serif">
+    <rect x="60" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="90" y="172" font-size="26" font-weight="700" fill="#c9bfff">1 · Classify</text>
+    <text x="90" y="216" font-size="21" fill="#e8e4f5">Project, or definition?</text>
+    <text x="90" y="250" font-size="21" fill="#b9b3cc">Wrong shelf, wrong</text>
+    <text x="90" y="280" font-size="21" fill="#b9b3cc">search results later.</text>
+
+    <rect x="450" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="480" y="172" font-size="26" font-weight="700" fill="#c9bfff">2 · Verify licence</text>
+    <text x="480" y="216" font-size="21" fill="#e8e4f5">Public to read is not</text>
+    <text x="480" y="250" font-size="21" fill="#b9b3cc">free to reuse. No proof,</text>
+    <text x="480" y="280" font-size="21" fill="#b9b3cc">no open-source tag.</text>
+
+    <rect x="840" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="870" y="172" font-size="26" font-weight="700" fill="#c9bfff">3 · Canonical tags</text>
+    <text x="870" y="216" font-size="21" fill="#e8e4f5">Reuse existing words.</text>
+    <text x="870" y="250" font-size="21" fill="#b9b3cc">92 tags cleaned to 55,</text>
+    <text x="870" y="280" font-size="21" fill="#b9b3cc">nothing of value lost.</text>
+
+    <path d="M372 220 h64" stroke="#c9bfff" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M762 220 h64" stroke="#c9bfff" stroke-width="4" marker-end="url(#arrow)"/>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z" fill="#c9bfff"/>
+    </marker>
+  </defs>
+  <text x="60" y="380" font-family="sans-serif" font-size="22" fill="#b9b3cc">Filing is a write. Writes deserve a gate.</text>
+</svg>
