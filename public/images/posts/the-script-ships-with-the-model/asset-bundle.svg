@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">One asset bundle: script, model, previews</title>
+  <desc id="desc">Three boxes in sequence. The generating script is the source of truth: dimensions, colours and proportions as numbers. The exported GLB and OBJ models are what a scene loads. Preview images let anyone judge the asset at a glance. A tweak means editing the script and re-running it, then verifying all three landed together.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171321"/>
+      <stop offset="1" stop-color="#241a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <text x="60" y="72" font-family="sans-serif" font-size="34" font-weight="700" fill="#f3f0ff">Every asset is a bundle of three</text>
+  <g font-family="sans-serif">
+    <rect x="60" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="90" y="172" font-size="26" font-weight="700" fill="#c9bfff">1 · The script</text>
+    <text x="90" y="216" font-size="21" fill="#e8e4f5">Source of truth.</text>
+    <text x="90" y="250" font-size="21" fill="#b9b3cc">Sizes and colours as</text>
+    <text x="90" y="280" font-size="21" fill="#b9b3cc">numbers. Edit, re-run.</text>
+
+    <rect x="450" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="480" y="172" font-size="26" font-weight="700" fill="#c9bfff">2 · The model</text>
+    <text x="480" y="216" font-size="21" fill="#e8e4f5">GLB and OBJ exports,</text>
+    <text x="480" y="250" font-size="21" fill="#b9b3cc">ready to drop into</text>
+    <text x="480" y="280" font-size="21" fill="#b9b3cc">a scene.</text>
+
+    <rect x="840" y="120" width="300" height="200" rx="18" fill="#2e2150" stroke="#8b7bd8" stroke-width="2"/>
+    <text x="870" y="172" font-size="26" font-weight="700" fill="#c9bfff">3 · The previews</text>
+    <text x="870" y="216" font-size="21" fill="#e8e4f5">Judge it at a glance,</text>
+    <text x="870" y="250" font-size="21" fill="#b9b3cc">without opening</text>
+    <text x="870" y="280" font-size="21" fill="#b9b3cc">the model.</text>
+
+    <text x="378" y="230" font-size="30" fill="#8b7bd8">→</text>
+    <text x="768" y="230" font-size="30" fill="#8b7bd8">→</text>
+    <text x="60" y="378" font-size="20" fill="#b9b3cc">Verified together in the tree before anything references them. Crate: asset one. Christmas tree: asset two.</text>
+  </g>
+</svg>
