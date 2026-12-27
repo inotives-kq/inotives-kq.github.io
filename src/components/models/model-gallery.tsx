@@ -1,0 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import { Box, Code2, Download } from "lucide-react";
+import type { ModelAsset } from "@/lib/models";
+import { cn } from "@/lib/utils";
+import { ModelViewer } from "./model-viewer";
+
+export type ModelWithScript = ModelAsset & { scriptText: string };
+
+// The shelf: one stage up top, a card per prop below. Picking a card puts
+// that prop on the stage; every card carries its preview, specs, the GLB
+// download and the generating script, because the script ships with the model.
+export function ModelGallery({ models }: { models: ModelWithScript[] }) {
+  const [selected, setSelected] = useState(models[models.length - 1]);
+  const [scriptOpen, setScriptOpen] = useState(false);
+
+  return (
+    <div>
+      <section className="rpg-window p-4 pt-6 sm:p-6 sm:pt-7" aria-label={`${selected.name} on stage`}>
+        <span className="rpg-nameplate">{selected.name}</span>
+        <ModelViewer key={selected.slug} glb={selected.glb} name={selected.name} />
+        <p className="mt-4">{selected.blurb}</p>
+        <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+          {[
+            ["Made", selected.date],
+            ["Size", selected.dimensions],
+            ["GLB", selected.glbKb],
+            ["Mesh", "Watertight ✓"],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a
+            href={selected.glb}
+            download
+            className="inline-flex items-center gap-1.5 rounded-md bg-ribbon px-3 py-1.5 font-heading text-sm text-white transition-opacity hover:opacity-85"
+          >
+            <Download className="size-4" aria-hidden /> Download GLB
+          </a>
+          <button
+            type="button"
+            onClick={() => setScriptOpen((open) => !open)}
+            aria-expanded={scriptOpen}
+            className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-heading text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <Code2 className="size-4" aria-hidden /> {scriptOpen ? "Hide the script" : "Read the script"}
+          </button>
+          <a
+            href={selected.script}
+            download
+            className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-heading text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <Download className="size-4" aria-hidden /> {selected.slug}.sculta
+          </a>
+        </div>
+        {scriptOpen && (
+          <pre className="mt-4 max-h-80 overflow-auto rounded-lg border bg-muted p-4 text-[0.8rem] leading-relaxed">
+            <code>{selected.scriptText}</code>
+          </pre>
+        )}
+      </section>
+
+      <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        {models.map((model) => {
+          const active = model.slug === selected.slug;
+          return (
+            <li key={model.slug}>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelected(model);
+                  setScriptOpen(false);
+                }}
+                aria-pressed={active}
+                className={cn(
+                  "group block w-full overflow-hidden rounded-lg border bg-card text-left transition-colors",
+                  active ? "border-primary" : "hover:border-primary/60",
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- static preview render */}
+                <img
+                  src={model.preview}
+                  alt={`Preview render of the ${model.name} model`}
+                  width={640}
+                  height={480}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <span className="block p-3.5">
+                  <span className="flex items-center gap-1.5 font-heading text-lg leading-tight">
+                    <Box className="size-4 text-primary" aria-hidden />
+                    {model.name}
+                  </span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {model.date} · {model.dimensions} · GLB {model.glbKb}
+                  </span>
+                  <span className="mt-1.5 block text-sm text-muted-foreground">
+                    {active ? "On stage ↑" : "Put it on stage"}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

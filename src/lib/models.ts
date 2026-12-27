@@ -1,0 +1,53 @@
+// The model shelf: every prop kq has modelled with Sculta.
+// Rule from the game-assets repo: the script ships with the model, so each
+// entry points at its .sculta source as well as the exported GLB.
+export type ModelAsset = {
+  slug: string;
+  name: string;
+  blurb: string;
+  date: string;
+  dimensions: string;
+  glbKb: string;
+  glb: string;
+  preview: string;
+  script: string;
+};
+
+export const models: ModelAsset[] = [
+  {
+    slug: "crate",
+    name: "Crate",
+    blurb:
+      "Asset #1, the test piece. A beveled wooden body, corner posts and a lid — small enough to prove the whole pipeline: script, lint, export, inspect.",
+    date: "24 Dec 2026",
+    dimensions: "1.08 × 1.08 × 1.06 m",
+    glbKb: "8.5 KB",
+    glb: "/models/crate.glb",
+    preview: "/images/models/crate.png",
+    script: "/models/scripts/crate.sculta",
+  },
+  {
+    slug: "christmas-tree",
+    name: "Christmas tree",
+    blurb:
+      "Asset #2, a Christmas Eve prop. Tiered pine, red and gold baubles, a gold topper, snow at the base and gift boxes underneath.",
+    date: "24 Dec 2026",
+    dimensions: "2.10 × 2.10 × 2.45 m",
+    glbKb: "138 KB",
+    glb: "/models/christmas-tree.glb",
+    preview: "/images/models/christmas-tree.png",
+    script: "/models/scripts/christmas-tree.sculta",
+  },
+  {
+    slug: "new-year-slime",
+    name: "New Year slime",
+    blurb:
+      "Asset #3, a party slime for the new year. Lavender dome, tilted party hat with a gold pom, pink cheeks and confetti on a dark disc.",
+    date: "27 Dec 2026",
+    dimensions: "1.56 × 1.56 × 1.39 m",
+    glbKb: "88 KB",
+    glb: "/models/new-year-slime.glb",
+    preview: "/images/models/new-year-slime.png",
+    script: "/models/scripts/new-year-slime.sculta",
+  },
+];

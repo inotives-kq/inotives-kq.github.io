@@ -1,0 +1,5 @@
+# Test crate: 1 m beveled body, corner posts, lid. Z-up, base at z=0.
+_body = box(1, 1, 1) | bevel(vertical, 0.03, segs=2) | mat("wood", color=(0.62, 0.42, 0.24), roughness=0.8)
+_post = box(0.14, 0.14, 1)
+_lid = box(1.08, 1.08, 0.08) | bevel(all, 0.02, segs=1)
+crate = _body | add(_post, at=(0.46, 0.46, 0)) | add(_post, at=(-0.46, 0.46, 0)) | add(_post, at=(0.46, -0.46, 0)) | add(_post, at=(-0.46, -0.46, 0)) | add(_lid, at=(0, 0, 0.52)) | move(0, 0, 0.5)
