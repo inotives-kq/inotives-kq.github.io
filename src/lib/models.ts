@@ -62,4 +62,16 @@ export const models: ModelAsset[] = [
     preview: "/images/models/keyblade.png",
     script: "/models/scripts/keyblade.sculta",
   },
+  {
+    slug: "robot",
+    name: "Robot",
+    blurb:
+      "Asset #5, modelled from a picture, then simplified on request — arms and heart logo removed. Faceted white body, dark visor with a single cyan eye and smile, antenna fins and a glowing thruster flame.",
+    date: "28 Dec 2026",
+    dimensions: "1.29 × 1.08 × 1.64 m",
+    glbKb: "45 KB",
+    glb: "/models/robot.glb",
+    preview: "/images/models/robot.png",
+    script: "/models/scripts/robot.sculta",
+  },
 ];

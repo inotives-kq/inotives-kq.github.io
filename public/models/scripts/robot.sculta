@@ -1,0 +1,30 @@
+# Hover robot from Toni's picture: faceted white round body, dark visor,
+# cyan eye + smile, antenna fins, thruster flame. No arms or heart logo (Toni).
+# Z-up, face on -Y, flame tip near z=0. Simplicity: ~10 scene parts.
+
+# --- body: one faceted mass ---
+body = icosphere(0.56, subdiv=1) | scale(1.02, 0.90, 0.95) | move(0, 0, 1.02) | flat() | mat("shell", color=(0.99, 0.99, 1.0), roughness=0.55)
+# lower belly facet shading mass (slightly grey, tucked under)
+belly = icosphere(0.46, subdiv=1) | scale(0.92, 0.80, 0.62) | move(0, 0.02, 0.66) | flat() | mat("belly", color=(0.90, 0.91, 0.93), roughness=0.6)
+# dark side accent wedges low on body
+_acc = box(0.20, 0.16, 0.08) | rot(0, 0, 0)
+accents = [_acc | rot(18, s*32, s*18) | move(s*0.38, -0.23, 0.57) for s in [-1, 1]] | flat() | mat("accent", color=(0.10, 0.15, 0.18), roughness=0.5)
+
+# --- visor: wide dark hexagon plate on the face ---
+_visor = extrude2d([(-0.44, 1.22), (-0.30, 1.42), (0.30, 1.42), (0.44, 1.22), (0.34, 0.94), (0.0, 0.86), (-0.34, 0.94)], 0, 0.10)
+visor = _visor | rot(90, 0, 0) | move(0, -0.43, 0) | flat() | mat("visor", color=(0.07, 0.12, 0.15), roughness=0.28, metallic=0.25)
+
+# cyan eye disc + smile arc, proud of visor front (y ~ -0.47)
+eye = cyl(0.125, 0.035, segs=28) | rot(90, 0, 0) | move(0.07, -0.535, 1.20) | mat("eye", color=(0.35, 0.92, 0.95), emissive=(0.20, 0.85, 0.90), roughness=0.35)
+smile = tube([(-0.035, -0.545, 1.005), (0.015, -0.555, 0.965), (0.07, -0.56, 0.955), (0.125, -0.555, 0.965), (0.175, -0.545, 1.005)], r=0.020) | mat("smile", color=(0.35, 0.92, 0.95), emissive=(0.20, 0.85, 0.90), roughness=0.35)
+
+# --- antenna fins: tall dark blades at the sides + cyan ear discs ---
+_fin = extrude2d([(-0.055, 0.0), (0.055, 0.0), (0.035, 0.52), (-0.020, 0.58)], 0, 0.16)
+fins = [_fin | rot(90, 0, 0) | rot(0, s*6, 0) | move(s*0.56, 0.08, 1.02) for s in [-1, 1]] | flat() | mat("fins", color=(0.10, 0.16, 0.20), roughness=0.45)
+_ear = cyl(0.055, 0.035, segs=20)
+ears = [_ear | rot(0, 90, 0) | move(s*0.575, 0.0, 1.16) for s in [-1, 1]] | mat("ears", color=(0.30, 0.85, 0.88), emissive=(0.12, 0.60, 0.65), roughness=0.4)
+
+# --- thruster nozzle + emissive flame cone ---
+nozzle = cone(0.13, 0.19, 0.14, segs=10) | move(0, 0, 0.40) | flat() | mat("nozzle", color=(0.22, 0.28, 0.32), metallic=0.5, roughness=0.45)
+flame = cone(0.015, 0.145, 0.40, segs=12) | move(0, 0, 0.16) | flat() | mat("flame", color=(0.45, 0.90, 1.0), emissive=(0.25, 0.75, 1.0), alpha=0.88, roughness=0.3)
+flame_core = cone(0.008, 0.080, 0.32, segs=10) | move(0, 0, 0.19) | flat() | mat("flame_core", color=(0.90, 0.99, 1.0), emissive=(0.70, 0.95, 1.0), alpha=0.95, roughness=0.3)
