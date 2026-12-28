@@ -139,4 +139,16 @@ export const models: ModelAsset[] = [
       { slug: "roof", label: "Roof", detail: "back-slope roof with skylights", glb: "/models/kq-house/kq-house-roof.glb" },
     ],
   },
+  {
+    slug: "gaming-desk",
+    name: "Gaming desk",
+    blurb:
+      "Asset #10, exported from my room as its own model. A 2 m desk with a purple RGB strip, curved ultrawide monitor, PC tower with glowing fans, keyboard and mouse, headset on a stand — and the gaming chair pulled up ready.",
+    date: "28 Dec 2026",
+    dimensions: "2.06 × 1.59 × 1.55 m",
+    glbKb: "135 KB",
+    glb: "/models/gaming-desk.glb",
+    preview: "/images/models/gaming-desk.png",
+    script: "/models/scripts/gaming-desk.sculta",
+  },
 ];

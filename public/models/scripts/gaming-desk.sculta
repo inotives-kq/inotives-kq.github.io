@@ -1,0 +1,67 @@
+# gaming-desk — standalone export of kq-room gaming setup (2026-12-28)
+# Desk + curved ultrawide + RGB PC tower + keyboard/mouse + headset + gaming chair.
+# Extracted verbatim from kq-room.sculta, then recentred: x-1.35, y-1.69, base z=0.
+
+desk = [box(2.00,0.85,0.07)|move(1.35,2.05,0.76), box(0.08,0.76,0.72)|move(0.42,2.05,0.38),
+  box(0.08,0.76,0.72)|move(2.28,2.05,0.38), box(1.78,0.08,0.16)|move(1.35,2.38,0.62)] | mat("desk", color=(0.13,0.12,0.19), roughness=0.6)
+desk_rgb = box(1.92,0.035,0.035) | move(1.35,1.615,0.71) | mat("deskrgb", color=(0.68,0.42,1.0), emissive=(0.50,0.22,0.95), roughness=0.35)
+# curved ultrawide: 7 arc segments, centre back, edges wrapping toward chair
+monitor = [box(0.27,0.045,0.54)|rot(0,0,-a)|move(1.12+1.55*sin(a*0.0174533),2.30-1.55*(1-cos(a*0.0174533)),1.28) for a in [-27,-18,-9,0,9,18,27]] | mat("monitor", color=(0.06,0.06,0.09), roughness=0.45)
+screen = [box(0.255,0.025,0.47)|rot(0,0,-a)|move(1.12+1.55*sin(a*0.0174533),2.272-1.55*(1-cos(a*0.0174533)),1.28) for a in [-27,-18,-9,0,9,18,27]] | mat("screen", color=(0.52,0.40,0.92), emissive=(0.32,0.20,0.68), roughness=0.3)
+screen_ui = [box(w,0.02,0.04)|move(0.82+w/2,2.245,z) for (w,z) in [(0.46,1.43),(0.62,1.33),(0.38,1.23),(0.54,1.13)]] | mat("code", color=(0.94,0.92,1.0), emissive=(0.48,0.45,0.58), roughness=0.4)
+screen_moon = cyl(0.085,0.03,segs=20) | rot(90,0,0) | move(1.58,2.235,1.40) | mat("screenmoon", color=(0.96,0.90,0.72), emissive=(0.55,0.48,0.28), roughness=0.4)
+monitor_stand = [box(0.10,0.10,0.42)|move(1.12,2.34,0.99), box(0.62,0.30,0.04)|move(1.12,2.24,0.815)] | mat("stand", color=(0.08,0.08,0.12), roughness=0.5)
+keyboard = [box(0.82,0.30,0.04)|move(1.16,1.84,0.815), box(0.34,0.07,0.025)|move(1.16,1.735,0.84)] | mat("keyboard", color=(0.16,0.14,0.24), roughness=0.55)
+keyboard_rgb = [box(0.74,0.035,0.02)|move(1.16,y,0.842) for y in [1.93,1.865,1.80]] | mat("kbrgb", color=(0.72,0.48,1.0), emissive=(0.45,0.22,0.90), roughness=0.35)
+mouse = sphere(0.075,segs=18) | scale(0.78,1.25,0.55) | move(1.68,1.84,0.835) | mat("mouse", color=(0.20,0.17,0.30), roughness=0.45)
+mouse_glow = box(0.025,0.11,0.018) | move(1.68,1.84,0.878) | mat("mouseglow", color=(0.75,0.50,1.0), emissive=(0.50,0.25,0.95), roughness=0.35)
+mousepad = box(1.25,0.48,0.018) | move(1.22,1.84,0.80) | mat("pad", color=(0.24,0.19,0.38), roughness=0.9)
+# PC tower on desk right, RGB fans facing room
+tower = box(0.26,0.52,0.58) | move(2.10,2.10,1.09) | mat("tower", color=(0.09,0.09,0.14), roughness=0.45)
+tower_glass = box(0.22,0.025,0.50) | move(2.10,1.832,1.09) | mat("towerglass", color=(0.36,0.28,0.58), emissive=(0.16,0.10,0.34), roughness=0.25)
+tower_fans = [cyl(0.062,0.03,segs=20)|rot(90,0,0)|move(2.10,1.815,z) for z in [0.93,1.09,1.25]] | mat("fans", color=(0.78,0.52,1.0), emissive=(0.58,0.28,1.0), roughness=0.3)
+tower_fan_hubs = [cyl(0.025,0.04,segs=14)|rot(90,0,0)|move(2.10,1.81,z) for z in [0.93,1.09,1.25]] | mat("fanhub", color=(0.10,0.09,0.16), roughness=0.5)
+# headset on stand, desk left
+headset_stand = [cyl(0.11,0.035,segs=18)|move(0.56,1.84,0.815), cyl(0.025,0.34,segs=12)|move(0.56,1.84,0.99),
+  box(0.24,0.05,0.04)|move(0.56,1.84,1.17)] | mat("hsstand", color=(0.10,0.09,0.15), roughness=0.5)
+headset_band = torus(0.14,0.028,segs=24) | rot(0,90,0) | move(0.56,1.84,1.08) | mat("headset", color=(0.42,0.30,0.74), roughness=0.65)
+headset_cups = [cyl(0.075,0.055,segs=18)|rot(0,90,0)|move(x,1.84,0.96) for x in [0.42,0.70]] | mat("cups", color=(0.14,0.12,0.22), roughness=0.7)
+headset_glow = [cyl(0.045,0.065,segs=16)|rot(0,90,0)|move(x,1.84,0.96) for x in [0.415,0.705]] | mat("cupglow", color=(0.72,0.48,1.0), emissive=(0.45,0.22,0.90), roughness=0.35)
+mug = cyl(0.055,0.11,segs=18) | move(1.90,1.78,0.85) | mat("mug", color=(0.78,0.70,0.96), roughness=0.5)
+# gaming chair: high back, bolsters, armrests, star base
+chair = [box(0.62,0.58,0.11)|move(0.96,1.28,0.52), box(0.60,0.11,0.92)|rot(-7,0,0)|move(0.96,1.02,1.02),
+  box(0.13,0.14,0.78)|rot(-7,0,0)|move(0.66,1.03,1.00), box(0.13,0.14,0.78)|rot(-7,0,0)|move(1.26,1.03,1.00)] | mat("chair", color=(0.40,0.27,0.72), roughness=0.85)
+chair_trim = [box(0.34,0.06,0.20)|rot(-7,0,0)|move(0.96,0.965,1.34), box(0.36,0.05,0.14)|rot(-7,0,0)|move(0.96,0.99,0.78)] | mat("chairtrim", color=(0.12,0.11,0.18), roughness=0.8)
+chair_arms = [box(0.09,0.42,0.06)|move(0.60,1.28,0.76), box(0.09,0.42,0.06)|move(1.32,1.28,0.76),
+  box(0.06,0.06,0.24)|move(0.60,1.16,0.62), box(0.06,0.06,0.24)|move(1.32,1.16,0.62)] | mat("chairarms", color=(0.11,0.10,0.17), roughness=0.65)
+chair_base = [cyl(0.05,0.44,segs=14)|move(0.96,1.28,0.27),
+  box(0.72,0.09,0.05)|move(0.96,1.28,0.07), box(0.09,0.72,0.05)|move(0.96,1.28,0.07)] | mat("chairbase", color=(0.10,0.09,0.15), roughness=0.55)
+chair_casters = [sphere(0.05,segs=12)|move(x,y,0.05) for (x,y) in [(0.62,1.28),(1.30,1.28),(0.96,0.94),(0.96,1.62)]] | mat("casters", color=(0.16,0.14,0.24), roughness=0.6)
+
+# --- recentre standalone (room coords -> origin) ---
+desk = desk | move(-1.35, -1.69, 0)
+desk_rgb = desk_rgb | move(-1.35, -1.69, 0)
+monitor = monitor | move(-1.35, -1.69, 0)
+screen = screen | move(-1.35, -1.69, 0)
+screen_ui = screen_ui | move(-1.35, -1.69, 0)
+screen_moon = screen_moon | move(-1.35, -1.69, 0)
+monitor_stand = monitor_stand | move(-1.35, -1.69, 0)
+keyboard = keyboard | move(-1.35, -1.69, 0)
+keyboard_rgb = keyboard_rgb | move(-1.35, -1.69, 0)
+mouse = mouse | move(-1.35, -1.69, 0)
+mouse_glow = mouse_glow | move(-1.35, -1.69, 0)
+mousepad = mousepad | move(-1.35, -1.69, 0)
+tower = tower | move(-1.35, -1.69, 0)
+tower_glass = tower_glass | move(-1.35, -1.69, 0)
+tower_fans = tower_fans | move(-1.35, -1.69, 0)
+tower_fan_hubs = tower_fan_hubs | move(-1.35, -1.69, 0)
+headset_stand = headset_stand | move(-1.35, -1.69, 0)
+headset_band = headset_band | move(-1.35, -1.69, 0)
+headset_cups = headset_cups | move(-1.35, -1.69, 0)
+headset_glow = headset_glow | move(-1.35, -1.69, 0)
+mug = mug | move(-1.35, -1.69, 0)
+chair = chair | move(-1.35, -1.69, 0)
+chair_trim = chair_trim | move(-1.35, -1.69, 0)
+chair_arms = chair_arms | move(-1.35, -1.69, 0)
+chair_base = chair_base | move(-1.35, -1.69, 0)
+chair_casters = chair_casters | move(-1.35, -1.69, 0)
