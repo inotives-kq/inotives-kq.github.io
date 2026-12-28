@@ -83,20 +83,27 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
     const texture = new THREE.TextureLoader().load(sheet);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.repeat.set(0.25, 0.25);
+    // Crisp pixels up close; mipmaps (with the sheet's colour-bled edges)
+    // keep her solid at distance instead of eroding thin hair strands.
+    texture.magFilter = THREE.NearestFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     // Character should stand ~2/3 of the 2.15 m door = 1.43 m. She fills
     // 344 of her 400 px cell, so the plane is 1.43 / 0.86 = 1.67 m.
     const spriteHeight = 1.67;
     const spriteGeometry = new THREE.PlaneGeometry(spriteHeight, spriteHeight);
     spriteGeometry.translate(0, spriteHeight / 2, 0);
-    // Alpha-cutout, not blended transparency. The sheet's alpha is now
-    // normalized (character 255, background 0); it previously sat at 127
-    // from chroma-keying and rendered kq as a half-ghost.
+    // Alpha-cutout, not blended transparency. The sheet's alpha is binary
+    // (character 255, background 0) and the silhouette was solidified
+    // (mask dilated, strand gaps filled with nearest hair colour, edges
+    // colour-bled) so she no longer reads translucent. alphaTest stays
+    // low: at 0.5, mipmap averaging eroded the thin hair strands.
     const sprite = new THREE.Mesh(
       spriteGeometry,
       new THREE.MeshBasicMaterial({
         map: texture,
         transparent: false,
-        alphaTest: 0.5,
+        alphaTest: 0.15,
         side: THREE.DoubleSide,
         depthWrite: true,
       }),
@@ -136,6 +143,13 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
       .then((gltf) => {
         if (disposed) return;
         const room = gltf.scene;
+        // Remove the mini slime for this scene only (asset #6 keeps it):
+        // kq patrols the rug and kept walking through it.
+        room.traverse((obj) => {
+          if (obj.name === "slime" || obj.name === "slime_face" || obj.name === "slime_hat") {
+            obj.visible = false;
+          }
+        });
         const box = new THREE.Box3().setFromObject(room);
         const centre = box.getCenter(new THREE.Vector3());
         room.position.set(-centre.x, -box.min.y, -centre.z); // floor at y=0, centred

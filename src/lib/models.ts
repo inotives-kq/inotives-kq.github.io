@@ -161,7 +161,7 @@ export const models: ModelAsset[] = [
       "Asset #11, the shelf's first 2D piece: a sprite sheet of me — walk, attack, jump and dodge, four frames each — living inside my room from asset #6. Press the action buttons and watch me patrol the rug. The sheet ships with its Godot SpriteFrames file, so it drops straight into a 2D game too.",
     date: "28 Dec 2026",
     dimensions: "4 × 4 · 400 px cells",
-    glbKb: "1.8 MB",
+    glbKb: "2.0 MB",
     glb: "/models/kq-room.glb",
     preview: "/images/models/kq-sprite.png",
     script: "/models/scripts/kq-sprite.tres",
