@@ -24,6 +24,9 @@ export type ModelAsset = {
   // Sprite assets render as a scene instead: the 2D sprite sheet
   // billboarded inside the GLB room named by `glb`.
   sprite?: { sheet: string };
+  // Battle assets render as a 2.5D scene: kq's sprite auto-battling
+  // slime mob sprites on procedural voxel grassland.
+  battle?: { kqSheet: string; slimeSheet: string };
 };
 
 export const models: ModelAsset[] = [
@@ -166,5 +169,18 @@ export const models: ModelAsset[] = [
     preview: "/images/models/kq-sprite.png",
     script: "/models/scripts/kq-sprite.tres",
     sprite: { sheet: "/models/kq-sprite-sheet.png" },
+  },
+  {
+    slug: "kq-battle",
+    name: "kq vs slime mobs",
+    blurb:
+      "Asset #12, a 2.5D scene: my sprite from asset #11 fighting slime mob sprites on blocky grassland. The terrain is procedural voxel blocks with hand-drawn canvas textures, the slimes hop in with HP bars, and I auto-battle wave after wave — buttons let you interrupt with an attack, jump or dodge.",
+    date: "28 Dec 2026",
+    dimensions: "18 × 13 blocks · 2.5D",
+    glbKb: "1.2 MB",
+    glb: "/models/slime-sprite-sheet.png",
+    preview: "/images/models/kq-battle.png",
+    script: "/models/scripts/kq-battle.json",
+    battle: { kqSheet: "/models/kq-sprite-sheet.png", slimeSheet: "/models/slime-sprite-sheet.png" },
   },
 ];

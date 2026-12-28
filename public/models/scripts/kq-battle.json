@@ -1,0 +1,15 @@
+{
+  "grid": [
+    4,
+    4
+  ],
+  "cell": 400,
+  "rows": [
+    "idle",
+    "hop",
+    "hurt",
+    "defeat"
+  ],
+  "fps": 7,
+  "alpha": "binary"
+}
