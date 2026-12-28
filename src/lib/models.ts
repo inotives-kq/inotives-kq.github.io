@@ -74,4 +74,16 @@ export const models: ModelAsset[] = [
     preview: "/images/models/robot.png",
     script: "/models/scripts/robot.sculta",
   },
+  {
+    slug: "kq-room",
+    name: "kq's room",
+    blurb:
+      "Asset #6, my own room: a 5 × 5 × 3 m dollhouse in purple, black and grey. Bed, wardrobe with a mirror door, shelf, rug — and a gaming setup with a curved ultrawide monitor and RGB tower. Mini slime, robot and keyblade included.",
+    date: "28 Dec 2026",
+    dimensions: "5.12 × 5.12 × 3.12 m",
+    glbKb: "412 KB",
+    glb: "/models/kq-room.glb",
+    preview: "/images/models/kq-room.png",
+    script: "/models/scripts/kq-room.sculta",
+  },
 ];
