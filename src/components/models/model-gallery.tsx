@@ -5,6 +5,7 @@ import { Box, Code2, Download } from "lucide-react";
 import type { ModelAsset } from "@/lib/models";
 import { cn } from "@/lib/utils";
 import { ModelViewer } from "./model-viewer";
+import { HouseViewer } from "./house-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
@@ -19,7 +20,11 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
     <div>
       <section className="rpg-window p-4 pt-6 sm:p-6 sm:pt-7" aria-label={`${selected.name} on stage`}>
         <span className="rpg-nameplate">{selected.name}</span>
-        <ModelViewer key={selected.slug} glb={selected.glb} name={selected.name} />
+        {selected.layers ? (
+          <HouseViewer key={selected.slug} layers={selected.layers} name={selected.name} />
+        ) : (
+          <ModelViewer key={selected.slug} glb={selected.glb} name={selected.name} />
+        )}
         <p className="mt-4">{selected.blurb}</p>
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
           {[

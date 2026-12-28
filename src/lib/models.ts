@@ -1,6 +1,13 @@
 // The model shelf: every prop kq has modelled with Sculta.
 // Rule from the game-assets repo: the script ships with the model, so each
 // entry points at its .sculta source as well as the exported GLB.
+export type ModelLayer = {
+  slug: string;
+  label: string;
+  detail: string;
+  glb: string;
+};
+
 export type ModelAsset = {
   slug: string;
   name: string;
@@ -11,6 +18,9 @@ export type ModelAsset = {
   glb: string;
   preview: string;
   script: string;
+  // Layered assets (the house) render in the floor explorer instead:
+  // one GLB per floor, click a floor to zoom into it.
+  layers?: ModelLayer[];
 };
 
 export const models: ModelAsset[] = [
@@ -109,5 +119,24 @@ export const models: ModelAsset[] = [
     glb: "/models/shrine-gate.glb",
     preview: "/images/models/shrine-gate.png",
     script: "/models/scripts/shrine-gate.sculta",
+  },
+  {
+    slug: "kq-house",
+    name: "kq's house",
+    blurb:
+      "Asset #9, the big one: a 25 × 25 m plot with a three-storey house in purple, black and grey. Living, kitchen and dining downstairs, my room and a guest room in the middle, study and games up top — garden with the Christmas tree and shrine gate outside. Modelled floor by floor, so click a floor to zoom into it, or pull the whole stack apart.",
+    date: "28 Dec 2026",
+    dimensions: "25.00 × 25.00 × 11.70 m",
+    glbKb: "436 KB",
+    glb: "/models/kq-house.glb",
+    preview: "/images/models/kq-house.png",
+    script: "/models/scripts/kq-house.sculta",
+    layers: [
+      { slug: "garden", label: "Garden", detail: "lawn, pond, Christmas tree, shrine gate and porch", glb: "/models/kq-house/kq-house-garden.glb" },
+      { slug: "1f", label: "1F", detail: "living room, dining, kitchen and bath", glb: "/models/kq-house/kq-house-1f.glb" },
+      { slug: "2f", label: "2F", detail: "kq's room, guest room and bath", glb: "/models/kq-house/kq-house-2f.glb" },
+      { slug: "3f", label: "3F", detail: "study and games, guest room and terrace", glb: "/models/kq-house/kq-house-3f.glb" },
+      { slug: "roof", label: "Roof", detail: "back-slope roof with skylights", glb: "/models/kq-house/kq-house-roof.glb" },
+    ],
   },
 ];
