@@ -83,24 +83,27 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
     const texture = new THREE.TextureLoader().load(sheet);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.repeat.set(0.25, 0.25);
-    const spriteHeight = 1.15;
+    const spriteHeight = 0.9;
     const spriteGeometry = new THREE.PlaneGeometry(spriteHeight, spriteHeight);
     spriteGeometry.translate(0, spriteHeight / 2, 0);
+    // Alpha-cutout, not blended transparency: much of the sheet sits at
+    // alpha 127 from chroma-keying, so transparent:true rendered kq as a
+    // half-ghost. alphaTest below 0.5 keeps those pixels fully opaque.
     const sprite = new THREE.Mesh(
       spriteGeometry,
       new THREE.MeshBasicMaterial({
         map: texture,
-        transparent: true,
-        alphaTest: 0.08,
+        transparent: false,
+        alphaTest: 0.4,
         side: THREE.DoubleSide,
-        depthWrite: false,
+        depthWrite: true,
       }),
     );
     sprite.renderOrder = 5;
     scene.add(sprite);
 
     const blob = new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 32),
+      new THREE.CircleGeometry(0.27, 32),
       new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.35, depthWrite: false }),
     );
     blob.rotation.x = -Math.PI / 2;
