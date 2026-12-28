@@ -1,0 +1,27 @@
+# Mini shrine gate (torii), simplicity: ~9 parts. Z-up, metres, base z=0.
+# Signature masses: curved kasagi top beam, shimaki under it, two slightly
+# inclined tapered pillars, nuki crossbeam through pillars, centre gakuzuka,
+# stone bases. Vermilion + dark kasagi cap, gold centre plaque.
+
+# kasagi: single up-curved top beam (extruded profile, no segment seams)
+kasagi = extrude2d([(-0.72, 1.66), (-0.48, 1.60), (-0.24, 1.57), (0, 1.56), (0.24, 1.57), (0.48, 1.60), (0.72, 1.66), (0.72, 1.78), (0.48, 1.72), (0.24, 1.69), (0, 1.68), (-0.24, 1.69), (-0.48, 1.72), (-0.72, 1.78)], 0, 0.16) | rot(90, 0, 0) | move(0, 0.08, 0) | mat("vermilion_top", color=(0.82, 0.20, 0.10), roughness=0.5)
+cap = extrude2d([(-0.74, 1.775), (-0.48, 1.715), (-0.24, 1.685), (0, 1.675), (0.24, 1.685), (0.48, 1.715), (0.74, 1.775), (0.74, 1.82), (0.48, 1.76), (0.24, 1.73), (0, 1.72), (-0.24, 1.73), (-0.48, 1.76), (-0.74, 1.82)], 0, 0.18) | rot(90, 0, 0) | move(0, 0.09, 0) | mat("cap_dark", color=(0.16, 0.14, 0.18), roughness=0.55)
+
+# shimaki: beam under kasagi
+shimaki = box(1.18, 0.13, 0.10) | bevel(all, 0.018, segs=1) | move(0, 0, 1.515) | mat("vermilion_shimaki", color=(0.84, 0.22, 0.11), roughness=0.5)
+
+# pillars: tapered, slight inward incline
+_pillar = cone(0.085, 0.072, 1.52, segs=20)
+pillars = [_pillar | rot(0, s*2.2, 0) | move(s*0.46, 0, 0.80) for s in [-1, 1]] | mat("vermilion_pillars", color=(0.85, 0.23, 0.12), roughness=0.48)
+
+# nuki: lower crossbeam through pillars, ends proud
+nuki = box(1.22, 0.10, 0.085) | bevel(all, 0.015, segs=1) | move(0, 0, 1.18) | mat("vermilion_nuki", color=(0.84, 0.22, 0.11), roughness=0.5)
+
+# gakuzuka: centre post between shimaki and nuki + gold plaque
+gakuzuka = box(0.09, 0.09, 0.30) | bevel(vertical, 0.012, segs=1) | move(0, 0, 1.345) | mat("vermilion_centre", color=(0.85, 0.23, 0.12), roughness=0.5)
+plaque = box(0.11, 0.03, 0.16) | bevel(all, 0.01, segs=1) | move(0, -0.055, 1.345) | mat("gold_plaque", color=(0.85, 0.62, 0.20), metallic=0.85, roughness=0.3)
+
+# stone bases + ground plinth
+_base = cyl(0.14, 0.10, segs=20) | bevel(top_rim, 0.02, segs=1)
+bases = [_base | move(s*0.49, 0, 0.05) for s in [-1, 1]] | mat("stone", color=(0.55, 0.55, 0.58), roughness=0.85)
+plinth = box(1.45, 0.42, 0.05) | bevel(all, 0.015, segs=1) | move(0, 0, 0.025) | mat("stone_plinth", color=(0.62, 0.62, 0.65), roughness=0.85)

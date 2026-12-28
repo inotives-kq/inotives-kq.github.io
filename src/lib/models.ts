@@ -86,4 +86,28 @@ export const models: ModelAsset[] = [
     preview: "/images/models/kq-room.png",
     script: "/models/scripts/kq-room.sculta",
   },
+  {
+    slug: "lantern",
+    name: "Lantern",
+    blurb:
+      "Asset #7, a practice prop polished for the shelf. Hexagonal iron cage, warm glass and a candle flame, brass collars as the one accent, bail handle on top.",
+    date: "28 Dec 2026",
+    dimensions: "0.23 × 0.20 × 0.39 m",
+    glbKb: "65 KB",
+    glb: "/models/lantern.glb",
+    preview: "/images/models/lantern.png",
+    script: "/models/scripts/lantern.sculta",
+  },
+  {
+    slug: "shrine-gate",
+    name: "Shrine gate",
+    blurb:
+      "Asset #8, a mini torii in nine parts. Vermilion pillars and crossbeam, up-curved top beam with a dark cap, gold plaque at the centre, stone bases on a plinth.",
+    date: "28 Dec 2026",
+    dimensions: "1.48 × 0.42 × 1.82 m",
+    glbKb: "36 KB",
+    glb: "/models/shrine-gate.glb",
+    preview: "/images/models/shrine-gate.png",
+    script: "/models/scripts/shrine-gate.sculta",
+  },
 ];
