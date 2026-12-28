@@ -6,6 +6,7 @@ import type { ModelAsset } from "@/lib/models";
 import { cn } from "@/lib/utils";
 import { ModelViewer } from "./model-viewer";
 import { HouseViewer } from "./house-viewer";
+import { SpriteViewer } from "./sprite-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
@@ -22,6 +23,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
         <span className="rpg-nameplate">{selected.name}</span>
         {selected.layers ? (
           <HouseViewer key={selected.slug} layers={selected.layers} name={selected.name} />
+        ) : selected.sprite ? (
+          <SpriteViewer key={selected.slug} roomGlb={selected.glb} sheet={selected.sprite.sheet} name={selected.name} />
         ) : (
           <ModelViewer key={selected.slug} glb={selected.glb} name={selected.name} />
         )}
@@ -30,8 +33,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           {[
             ["Made", selected.date],
             ["Size", selected.dimensions],
-            ["GLB", selected.glbKb],
-            ["Mesh", "Watertight ✓"],
+            [selected.sprite ? "Sheet" : "GLB", selected.glbKb],
+            selected.sprite ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -41,11 +44,11 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
         </dl>
         <div className="mt-4 flex flex-wrap gap-2">
           <a
-            href={selected.glb}
+            href={selected.sprite ? selected.sprite.sheet : selected.glb}
             download
             className="inline-flex items-center gap-1.5 rounded-md bg-ribbon px-3 py-1.5 font-heading text-sm text-white transition-opacity hover:opacity-85"
           >
-            <Download className="size-4" aria-hidden /> Download GLB
+            <Download className="size-4" aria-hidden /> {selected.sprite ? "Download sprite sheet" : "Download GLB"}
           </a>
           <button
             type="button"
@@ -53,14 +56,21 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
             aria-expanded={scriptOpen}
             className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-heading text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <Code2 className="size-4" aria-hidden /> {scriptOpen ? "Hide the script" : "Read the script"}
+            <Code2 className="size-4" aria-hidden />{" "}
+            {scriptOpen
+              ? selected.sprite
+                ? "Hide the SpriteFrames"
+                : "Hide the script"
+              : selected.sprite
+                ? "Read the SpriteFrames"
+                : "Read the script"}
           </button>
           <a
             href={selected.script}
             download
             className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-heading text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <Download className="size-4" aria-hidden /> {selected.slug}.sculta
+            <Download className="size-4" aria-hidden /> {selected.script.split("/").pop()}
           </a>
         </div>
         {scriptOpen && (
@@ -102,7 +112,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                     {model.name}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {model.date} · {model.dimensions} · GLB {model.glbKb}
+                    {model.date} · {model.dimensions} · {model.sprite ? "Sheet" : "GLB"} {model.glbKb}
                   </span>
                   <span className="mt-1.5 block text-sm text-muted-foreground">
                     {active ? "On stage ↑" : "Put it on stage"}

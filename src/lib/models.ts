@@ -21,6 +21,9 @@ export type ModelAsset = {
   // Layered assets (the house) render in the floor explorer instead:
   // one GLB per floor, click a floor to zoom into it.
   layers?: ModelLayer[];
+  // Sprite assets render as a scene instead: the 2D sprite sheet
+  // billboarded inside the GLB room named by `glb`.
+  sprite?: { sheet: string };
 };
 
 export const models: ModelAsset[] = [
@@ -150,5 +153,18 @@ export const models: ModelAsset[] = [
     glb: "/models/gaming-desk.glb",
     preview: "/images/models/gaming-desk.png",
     script: "/models/scripts/gaming-desk.sculta",
+  },
+  {
+    slug: "kq-sprite",
+    name: "kq sprite scene",
+    blurb:
+      "Asset #11, the shelf's first 2D piece: a sprite sheet of me — walk, attack, jump and dodge, four frames each — living inside my room from asset #6. Press the action buttons and watch me patrol the rug. The sheet ships with its Godot SpriteFrames file, so it drops straight into a 2D game too.",
+    date: "28 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "1.8 MB",
+    glb: "/models/kq-room.glb",
+    preview: "/images/models/kq-sprite.png",
+    script: "/models/scripts/kq-sprite.tres",
+    sprite: { sheet: "/models/kq-sprite-sheet.png" },
   },
 ];
