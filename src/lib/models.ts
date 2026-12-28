@@ -50,4 +50,16 @@ export const models: ModelAsset[] = [
     preview: "/images/models/new-year-slime.png",
     script: "/models/scripts/new-year-slime.sculta",
   },
+  {
+    slug: "keyblade",
+    name: "Keyblade",
+    blurb:
+      "Asset #4, modelled from a picture. Dark grey blade with crown teeth, gold guard, black grip and a chain charm — plus glowing purple runes up the shaft to make it magical.",
+    date: "28 Dec 2026",
+    dimensions: "0.62 × 0.12 × 1.61 m",
+    glbKb: "234 KB",
+    glb: "/models/keyblade.glb",
+    preview: "/images/models/keyblade.png",
+    script: "/models/scripts/keyblade.sculta",
+  },
 ];
