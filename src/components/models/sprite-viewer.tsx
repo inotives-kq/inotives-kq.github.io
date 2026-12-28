@@ -83,18 +83,20 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
     const texture = new THREE.TextureLoader().load(sheet);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.repeat.set(0.25, 0.25);
-    const spriteHeight = 0.9;
+    // Character should stand ~2/3 of the 2.15 m door = 1.43 m. She fills
+    // 344 of her 400 px cell, so the plane is 1.43 / 0.86 = 1.67 m.
+    const spriteHeight = 1.67;
     const spriteGeometry = new THREE.PlaneGeometry(spriteHeight, spriteHeight);
     spriteGeometry.translate(0, spriteHeight / 2, 0);
-    // Alpha-cutout, not blended transparency: much of the sheet sits at
-    // alpha 127 from chroma-keying, so transparent:true rendered kq as a
-    // half-ghost. alphaTest below 0.5 keeps those pixels fully opaque.
+    // Alpha-cutout, not blended transparency. The sheet's alpha is now
+    // normalized (character 255, background 0); it previously sat at 127
+    // from chroma-keying and rendered kq as a half-ghost.
     const sprite = new THREE.Mesh(
       spriteGeometry,
       new THREE.MeshBasicMaterial({
         map: texture,
         transparent: false,
-        alphaTest: 0.4,
+        alphaTest: 0.5,
         side: THREE.DoubleSide,
         depthWrite: true,
       }),
@@ -102,12 +104,18 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
     sprite.renderOrder = 5;
     scene.add(sprite);
 
+    // The room is shifted so its bounding-box bottom sits at y=0, which
+    // puts the floor top at y=0.12 (floor slab thickness) and the rug
+    // top at ~0.17. The sprite patrols the rug, so her feet start there,
+    // not at y=0 (that buried them under the flooring).
+    // Minus 0.046: her feet sit 11 px above the cell bottom in the sheet.
+    const floorY = 0.124;
     const blob = new THREE.Mesh(
-      new THREE.CircleGeometry(0.27, 32),
+      new THREE.CircleGeometry(0.42, 32),
       new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.35, depthWrite: false }),
     );
     blob.rotation.x = -Math.PI / 2;
-    blob.position.y = 0.015;
+    blob.position.y = 0.175; // just above the rug top
     blob.renderOrder = 4;
     scene.add(blob);
 
@@ -197,7 +205,7 @@ export function SpriteViewer({ roomGlb, sheet, name }: { roomGlb: string; sheet:
         state.y = Math.sin(p * Math.PI) * 0.12;
       }
 
-      sprite.position.set(state.x, state.y, state.z);
+      sprite.position.set(state.x, floorY + state.y, state.z);
       sprite.scale.x = state.dir; // sheet faces right
       sprite.rotation.y = Math.atan2(camera.position.x - state.x, camera.position.z - state.z);
 
