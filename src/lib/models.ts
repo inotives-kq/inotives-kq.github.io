@@ -1,5 +1,6 @@
-// The shelf, split in two: Models (standalone props) and Scenes
-// (combinations with viewer controls). Every prop modelled with Sculta.
+// The shelf, split in three: Models (standalone 3D props), Sprites
+// (2D sheets) and Scenes (combinations with viewer controls).
+// Every prop modelled with Sculta.
 // Rule from the game-assets repo: the script ships with the model, so each
 // entry points at its .sculta source as well as the exported GLB.
 export type ModelLayer = {
@@ -9,13 +10,14 @@ export type ModelLayer = {
   glb: string;
 };
 
-export type ShelfKind = "model" | "scene";
+export type ShelfKind = "model" | "sprite" | "scene";
 
 export type ModelAsset = {
   slug: string;
-  // Models are standalone props; scenes combine models/sprites with
-  // viewer controls (house floors, sprite actions, the 2.5D battle).
-  // kq's room counts as a scene: a furnished diorama, not a single prop.
+  // Models are standalone 3D props; sprites are the 2D sheets on
+  // their own; scenes combine models/sprites with viewer controls
+  // (house floors, sprite actions, the 2.5D battle). kq's room
+  // counts as a scene: a furnished diorama, not a single prop.
   kind: ShelfKind;
   name: string;
   blurb: string;
@@ -34,6 +36,9 @@ export type ModelAsset = {
   // Battle assets render as a 2.5D scene: kq's sprite auto-battling
   // slime mob sprites on procedural voxel grassland.
   battle?: { kqSheet: string; slimeSheet: string };
+  // Sprite-tab assets render the sheet itself: one row per action,
+  // animated cell beside the full sheet.
+  sheet?: { sheet: string; actions: { label: string; row: number; fps: number }[] };
 };
 
 export const models: ModelAsset[] = [
@@ -214,5 +219,49 @@ export const models: ModelAsset[] = [
     glb: "/models/campfire.glb",
     preview: "/images/models/campfire.png",
     script: "/models/scripts/campfire.sculta",
+  },
+  {
+    slug: "kq-sprite-sheet",
+    kind: "sprite",
+    name: "kq sprite",
+    blurb:
+      "Me as a 2D sprite: walk, attack, jump and dodge, four frames each on one 4 × 4 sheet. The same sheet that patrols my room in asset #11 and fights slimes in asset #12, here on its own — with its Godot SpriteFrames file, so it drops straight into a 2D game.",
+    date: "28 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "2.0 MB",
+    glb: "/models/kq-sprite-sheet.png",
+    preview: "/models/kq-sprite-sheet.png",
+    script: "/models/scripts/kq-sprite.tres",
+    sheet: {
+      sheet: "/models/kq-sprite-sheet.png",
+      actions: [
+        { label: "Walk", row: 0, fps: 8 },
+        { label: "Attack", row: 1, fps: 10 },
+        { label: "Jump", row: 2, fps: 10 },
+        { label: "Dodge", row: 3, fps: 10 },
+      ],
+    },
+  },
+  {
+    slug: "slime-sprite-sheet",
+    kind: "sprite",
+    name: "Slime mob sprite",
+    blurb:
+      "The slime mob from the 2.5D battle in asset #12, on its own sheet: idle, hop, hurt and defeat, four frames each. Green dome, big eyes, melts when beaten — the manifest beside it records the grid, rows and frame rate.",
+    date: "28 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "1.2 MB",
+    glb: "/models/slime-sprite-sheet.png",
+    preview: "/models/slime-sprite-sheet.png",
+    script: "/models/scripts/kq-battle.json",
+    sheet: {
+      sheet: "/models/slime-sprite-sheet.png",
+      actions: [
+        { label: "Idle", row: 0, fps: 7 },
+        { label: "Hop", row: 1, fps: 7 },
+        { label: "Hurt", row: 2, fps: 10 },
+        { label: "Defeat", row: 3, fps: 10 },
+      ],
+    },
   },
 ];

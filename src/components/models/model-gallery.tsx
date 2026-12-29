@@ -1,22 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Clapperboard, Code2, Download } from "lucide-react";
+import { Box, Clapperboard, Code2, Download, Ghost } from "lucide-react";
 import type { ModelAsset, ShelfKind } from "@/lib/models";
 import { cn } from "@/lib/utils";
 import { ModelViewer } from "./model-viewer";
 import { HouseViewer } from "./house-viewer";
 import { SpriteViewer } from "./sprite-viewer";
 import { BattleViewer } from "./battle-viewer";
+import { SpriteSheetViewer } from "./sprite-sheet-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
-// The shelf, split in two: Models are standalone props, Scenes combine
-// models/sprites with viewer controls. One stage up top, cards below for
+// The shelf, split in three: Models are standalone 3D props, Sprites
+// are the 2D sheets, Scenes combine them with viewer controls.
+// One stage up top, cards below for
 // the active tab. Picking a card puts it on the stage; every card carries
 // its preview, specs, download and generating script.
 const TABS: { kind: ShelfKind; label: string; hint: string }[] = [
-  { kind: "model", label: "Models", hint: "Standalone props, one GLB each" },
+  { kind: "model", label: "Models", hint: "Standalone 3D props, one GLB each" },
+  { kind: "sprite", label: "Sprites", hint: "2D sheets, one action per row" },
   { kind: "scene", label: "Scenes", hint: "Combinations with controls — floors, sprites, battles" },
 ];
 
@@ -43,7 +46,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
         {TABS.map(({ kind, label, hint }) => {
           const count = models.filter((model) => model.kind === kind).length;
           const active = tab === kind;
-          const Icon = kind === "model" ? Box : Clapperboard;
+          const Icon = kind === "model" ? Box : kind === "sprite" ? Ghost : Clapperboard;
           return (
             <button
               key={kind}
@@ -72,6 +75,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           <HouseViewer key={selected.slug} layers={selected.layers} name={selected.name} />
         ) : selected.battle ? (
           <BattleViewer key={selected.slug} kqSheet={selected.battle.kqSheet} slimeSheet={selected.battle.slimeSheet} name={selected.name} />
+        ) : selected.sheet ? (
+          <SpriteSheetViewer key={selected.slug} sheet={selected.sheet.sheet} name={selected.name} actions={selected.sheet.actions} />
         ) : selected.sprite ? (
           <SpriteViewer key={selected.slug} roomGlb={selected.glb} sheet={selected.sprite.sheet} name={selected.name} />
         ) : (
@@ -82,8 +87,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           {[
             ["Made", selected.date],
             ["Size", selected.dimensions],
-            [selected.sprite || selected.battle ? "Sheet" : "GLB", selected.glbKb],
-            selected.sprite || selected.battle ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
+            [selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
+            selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -97,7 +102,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
             download
             className="inline-flex items-center gap-1.5 rounded-md bg-ribbon px-3 py-1.5 font-heading text-sm text-white transition-opacity hover:opacity-85"
           >
-            <Download className="size-4" aria-hidden /> {selected.sprite || selected.battle ? "Download sprite sheet" : "Download GLB"}
+            <Download className="size-4" aria-hidden /> {selected.sprite || selected.battle || selected.sheet ? "Download sprite sheet" : "Download GLB"}
           </a>
           <button
             type="button"
@@ -107,11 +112,11 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           >
             <Code2 className="size-4" aria-hidden />{" "}
             {scriptOpen
-              ? selected.sprite
-                ? "Hide the SpriteFrames"
+              ? selected.sprite || selected.sheet
+                ? "Hide the sheet file"
                 : "Hide the script"
-              : selected.sprite
-                ? "Read the SpriteFrames"
+              : selected.sprite || selected.sheet
+                ? "Read the sheet file"
                 : "Read the script"}
           </button>
           <a
@@ -149,23 +154,25 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                 {/* eslint-disable-next-line @next/next/no-img-element -- static preview render */}
                 <img
                   src={model.preview}
-                  alt={`Preview render of the ${model.name} model`}
+                  alt={model.kind === "sprite" ? `Sprite sheet for ${model.name}` : `Preview render of the ${model.name} model`}
                   width={640}
                   height={480}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className={cn("aspect-[4/3] w-full", model.kind === "sprite" ? "bg-[#2a2438] object-contain" : "object-cover")}
                 />
                 <span className="block p-3.5">
                   <span className="flex items-center gap-1.5 font-heading text-lg leading-tight">
                     {model.kind === "scene" ? (
                       <Clapperboard className="size-4 text-primary" aria-hidden />
+                    ) : model.kind === "sprite" ? (
+                      <Ghost className="size-4 text-primary" aria-hidden />
                     ) : (
                       <Box className="size-4 text-primary" aria-hidden />
                     )}
                     {model.name}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {model.date} · {model.dimensions} · {model.sprite || model.battle ? "Sheet" : "GLB"} {model.glbKb}
+                    {model.date} · {model.dimensions} · {model.sprite || model.battle || model.sheet ? "Sheet" : "GLB"} {model.glbKb}
                   </span>
                   <span className="mt-1.5 block text-sm text-muted-foreground">
                     {active ? "On stage ↑" : "Put it on stage"}
