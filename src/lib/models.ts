@@ -264,4 +264,26 @@ export const models: ModelAsset[] = [
       ],
     },
   },
+  {
+    slug: "kq-thunder-mage-sprite",
+    kind: "sprite",
+    name: "kq thunder mage sprite",
+    blurb:
+      "Me, upgraded: a thunder mage outfit with a bolt staff, made master-still-first for cleaner art than my first sprite. Walk, lightning cast — charge, raise, bolt strike, recover — jump and dodge dash, four frames each on one 4 × 4 sheet, with its Godot SpriteFrames file beside it.",
+    date: "29 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "2.1 MB",
+    glb: "/models/kq-thunder-mage-sheet.png",
+    preview: "/models/kq-thunder-mage-sheet.png",
+    script: "/models/scripts/kq_thunder_mage_frames.tres",
+    sheet: {
+      sheet: "/models/kq-thunder-mage-sheet.png",
+      actions: [
+        { label: "Walk", row: 0, fps: 8 },
+        { label: "Lightning cast", row: 1, fps: 10 },
+        { label: "Jump", row: 2, fps: 10 },
+        { label: "Dodge", row: 3, fps: 10 },
+      ],
+    },
+  },
 ];
