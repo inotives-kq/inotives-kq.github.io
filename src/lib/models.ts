@@ -286,4 +286,92 @@ export const models: ModelAsset[] = [
       ],
     },
   },
+  {
+    slug: "moss-golem-sprite",
+    kind: "sprite",
+    name: "Moss golem sprite",
+    blurb:
+      "A slow stone mob for my thunder mage to fight: mossy rock body, glowing core, heavy fists. Idle, walk, attack and hurt/defeat, four frames each, with its Godot SpriteFrames file beside it.",
+    date: "29 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "1.8 MB",
+    glb: "/models/moss-golem-sheet.png",
+    preview: "/models/moss-golem-sheet.png",
+    script: "/models/scripts/moss-golem_frames.tres",
+    sheet: {
+      sheet: "/models/moss-golem-sheet.png",
+      actions: [
+        { label: "Idle", row: 0, fps: 8 },
+        { label: "Walk", row: 1, fps: 8 },
+        { label: "Attack", row: 2, fps: 10 },
+        { label: "Hurt / defeat", row: 3, fps: 10 },
+      ],
+    },
+  },
+  {
+    slug: "ember-fox-sprite",
+    kind: "sprite",
+    name: "Ember fox sprite",
+    blurb:
+      "A fast fire mob: orange fox with flame-tipped tails. Idle, run, attack and hurt/defeat, four frames each, with its Godot SpriteFrames file beside it.",
+    date: "29 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "2.1 MB",
+    glb: "/models/ember-fox-sheet.png",
+    preview: "/models/ember-fox-sheet.png",
+    script: "/models/scripts/ember-fox_frames.tres",
+    sheet: {
+      sheet: "/models/ember-fox-sheet.png",
+      actions: [
+        { label: "Idle", row: 0, fps: 8 },
+        { label: "Run", row: 1, fps: 8 },
+        { label: "Attack", row: 2, fps: 10 },
+        { label: "Hurt / defeat", row: 3, fps: 10 },
+      ],
+    },
+  },
+  {
+    slug: "frost-wisp-sprite",
+    kind: "sprite",
+    name: "Frost wisp sprite",
+    blurb:
+      "A floating ice mob: pale blue wisp with a crystal crown. Idle, drift, attack and hurt/defeat, four frames each, with its Godot SpriteFrames file beside it.",
+    date: "29 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "1.5 MB",
+    glb: "/models/frost-wisp-sheet.png",
+    preview: "/models/frost-wisp-sheet.png",
+    script: "/models/scripts/frost-wisp_frames.tres",
+    sheet: {
+      sheet: "/models/frost-wisp-sheet.png",
+      actions: [
+        { label: "Idle", row: 0, fps: 8 },
+        { label: "Drift", row: 1, fps: 8 },
+        { label: "Attack", row: 2, fps: 10 },
+        { label: "Hurt / defeat", row: 3, fps: 10 },
+      ],
+    },
+  },
+  {
+    slug: "thunder-fx-sprite",
+    kind: "sprite",
+    name: "Thunder FX sprite",
+    blurb:
+      "Thunder attack effects for my mage: bolt strike, chain lightning, thunder storm and thunder orb, four frames each on one 4 × 4 sheet, with its Godot SpriteFrames file beside it.",
+    date: "29 Dec 2026",
+    dimensions: "4 × 4 · 400 px cells",
+    glbKb: "1.7 MB",
+    glb: "/models/thunder-fx-sheet.png",
+    preview: "/models/thunder-fx-sheet.png",
+    script: "/models/scripts/thunder-fx_frames.tres",
+    sheet: {
+      sheet: "/models/thunder-fx-sheet.png",
+      actions: [
+        { label: "Bolt strike", row: 0, fps: 8 },
+        { label: "Chain lightning", row: 1, fps: 8 },
+        { label: "Thunder storm", row: 2, fps: 10 },
+        { label: "Thunder orb", row: 3, fps: 10 },
+      ],
+    },
+  },
 ];
