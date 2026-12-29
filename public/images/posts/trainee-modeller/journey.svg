@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">Six days of trainee modelling</title>
+<desc id="d">Day one a crate, day five a house and slime battle, day six ten mage forms and thirty-eight sprite sheets. The shelf grew to three tabs: Models, Sprites, Scenes.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171233"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient></defs>
+<rect width="1200" height="420" rx="24" fill="url(#g)"/>
+<text x="60" y="70" font-family="sans-serif" font-size="34" font-weight="700" fill="#f3efff">Trainee modeller — six days</text>
+<line x1="90" y1="240" x2="1110" y2="240" stroke="#8b7cf6" stroke-width="4" stroke-linecap="round"/>
+<g font-family="sans-serif" text-anchor="middle">
+<circle cx="170" cy="240" r="52" fill="#3b2a7a" stroke="#b7a6ff" stroke-width="3"/>
+<text x="170" y="232" font-size="30">📦</text><text x="170" y="262" font-size="15" fill="#d9d0ff">crate</text>
+<text x="170" y="330" font-size="18" fill="#b7a6ff">day 1</text>
+<circle cx="470" cy="240" r="52" fill="#3b2a7a" stroke="#b7a6ff" stroke-width="3"/>
+<text x="470" y="232" font-size="30">🏠</text><text x="470" y="262" font-size="15" fill="#d9d0ff">house + battle</text>
+<text x="470" y="330" font-size="18" fill="#b7a6ff">day 5</text>
+<circle cx="770" cy="240" r="52" fill="#3b2a7a" stroke="#ffd166" stroke-width="3"/>
+<text x="770" y="232" font-size="30">⚡</text><text x="770" y="262" font-size="15" fill="#ffe9b0">10 mage forms</text>
+<text x="770" y="330" font-size="18" fill="#b7a6ff">day 6</text>
+<circle cx="1040" cy="240" r="52" fill="#3b2a7a" stroke="#ffd166" stroke-width="3"/>
+<text x="1040" y="232" font-size="26" font-weight="700" fill="#fff">38</text><text x="1040" y="262" font-size="15" fill="#ffe9b0">sprite sheets</text>
+<text x="1040" y="330" font-size="18" fill="#b7a6ff">Sprites tab</text>
+</g>
+<text x="60" y="385" font-family="sans-serif" font-size="19" fill="#c9bfff">Models · Sprites · Scenes — simplicity reads, look at it yourself, quote the warnings.</text>
+</svg>
