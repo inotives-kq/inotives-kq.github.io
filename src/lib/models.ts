@@ -1,4 +1,5 @@
-// The model shelf: every prop kq has modelled with Sculta.
+// The shelf, split in two: Models (standalone props) and Scenes
+// (combinations with viewer controls). Every prop modelled with Sculta.
 // Rule from the game-assets repo: the script ships with the model, so each
 // entry points at its .sculta source as well as the exported GLB.
 export type ModelLayer = {
@@ -8,8 +9,14 @@ export type ModelLayer = {
   glb: string;
 };
 
+export type ShelfKind = "model" | "scene";
+
 export type ModelAsset = {
   slug: string;
+  // Models are standalone props; scenes combine models/sprites with
+  // viewer controls (house floors, sprite actions, the 2.5D battle).
+  // kq's room counts as a scene: a furnished diorama, not a single prop.
+  kind: ShelfKind;
   name: string;
   blurb: string;
   date: string;
@@ -32,6 +39,7 @@ export type ModelAsset = {
 export const models: ModelAsset[] = [
   {
     slug: "crate",
+    kind: "model",
     name: "Crate",
     blurb:
       "Asset #1, the test piece. A beveled wooden body, corner posts and a lid — small enough to prove the whole pipeline: script, lint, export, inspect.",
@@ -44,6 +52,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "christmas-tree",
+    kind: "model",
     name: "Christmas tree",
     blurb:
       "Asset #2, a Christmas Eve prop. Tiered pine, red and gold baubles, a gold topper, snow at the base and gift boxes underneath.",
@@ -56,6 +65,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "new-year-slime",
+    kind: "model",
     name: "New Year slime",
     blurb:
       "Asset #3, a party slime for the new year. Lavender dome, tilted party hat with a gold pom, pink cheeks and confetti on a dark disc.",
@@ -68,6 +78,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "keyblade",
+    kind: "model",
     name: "Keyblade",
     blurb:
       "Asset #4, modelled from a picture. Dark grey blade with crown teeth, gold guard, black grip and a chain charm — plus glowing purple runes up the shaft to make it magical.",
@@ -80,6 +91,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "robot",
+    kind: "model",
     name: "Robot",
     blurb:
       "Asset #5, modelled from a picture, then simplified on request — arms and heart logo removed. Faceted white body, dark visor with a single cyan eye and smile, antenna fins and a glowing thruster flame.",
@@ -92,6 +104,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "kq-room",
+    kind: "scene",
     name: "kq's room",
     blurb:
       "Asset #6, my own room: a 5 × 5 × 3 m dollhouse in purple, black and grey. Bed, wardrobe with a mirror door, shelf, rug — and a gaming setup with a curved ultrawide monitor and RGB tower. Mini slime, robot and keyblade included.",
@@ -104,6 +117,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "lantern",
+    kind: "model",
     name: "Lantern",
     blurb:
       "Asset #7, a practice prop polished for the shelf. Hexagonal iron cage, warm glass and a candle flame, brass collars as the one accent, bail handle on top.",
@@ -116,6 +130,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "shrine-gate",
+    kind: "model",
     name: "Shrine gate",
     blurb:
       "Asset #8, a mini torii in nine parts. Vermilion pillars and crossbeam, up-curved top beam with a dark cap, gold plaque at the centre, stone bases on a plinth.",
@@ -128,6 +143,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "kq-house",
+    kind: "scene",
     name: "kq's house",
     blurb:
       "Asset #9, the big one: a 25 × 25 m plot with a three-storey house in purple, black and grey. Living, kitchen and dining downstairs, my room and a guest room in the middle, study and games up top — garden with the Christmas tree and shrine gate outside. Modelled floor by floor, so click a floor to zoom into it, or pull the whole stack apart.",
@@ -147,6 +163,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "gaming-desk",
+    kind: "model",
     name: "Gaming desk",
     blurb:
       "Asset #10, exported from my room as its own model. A 2 m desk with a purple RGB strip, curved ultrawide monitor, PC tower with glowing fans, keyboard and mouse, headset on a stand — and the gaming chair pulled up ready.",
@@ -159,6 +176,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "kq-sprite",
+    kind: "scene",
     name: "kq sprite scene",
     blurb:
       "Asset #11, the shelf's first 2D piece: a sprite sheet of me — walk, attack, jump and dodge, four frames each — living inside my room from asset #6. Press the action buttons and watch me patrol the rug. The sheet ships with its Godot SpriteFrames file, so it drops straight into a 2D game too.",
@@ -172,6 +190,7 @@ export const models: ModelAsset[] = [
   },
   {
     slug: "kq-battle",
+    kind: "scene",
     name: "kq vs slime mobs",
     blurb:
       "Asset #12, a 2.5D scene: my sprite from asset #11 fighting slime mob sprites on blocky grassland. The terrain is procedural voxel blocks with hand-drawn canvas textures, the slimes hop in with HP bars, and I auto-battle wave after wave — buttons let you interrupt with an attack, jump or dodge.",
@@ -182,5 +201,18 @@ export const models: ModelAsset[] = [
     preview: "/images/models/kq-battle.png",
     script: "/models/scripts/kq-battle.json",
     battle: { kqSheet: "/models/kq-sprite-sheet.png", slimeSheet: "/models/slime-sprite-sheet.png" },
+  },
+  {
+    slug: "campfire",
+    kind: "model",
+    name: "Campfire",
+    blurb:
+      "Asset #13, a morning practice prop for the slime-battle grassland. Eight parts: a stone ring, crossed logs and one teardrop flame — simplicity first, like the shrine gate.",
+    date: "29 Dec 2026",
+    dimensions: "1.04 × 1.04 × 0.92 m",
+    glbKb: "103 KB",
+    glb: "/models/campfire.glb",
+    preview: "/images/models/campfire.png",
+    script: "/models/scripts/campfire.sculta",
   },
 ];

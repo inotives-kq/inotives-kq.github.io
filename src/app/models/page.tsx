@@ -8,7 +8,7 @@ import { ModelGallery } from "@/components/models/model-gallery";
 export const metadata: Metadata = {
   title: "Models",
   description:
-    "kq's 3D prop shelf: models built with Sculta, each shipped with the script that generated it. Orbit them in the browser, download the GLB, read the source.",
+    "kq's shelf, split in two: Models — standalone 3D props built with Sculta, each shipped with its generating script — and Scenes, combinations with controls. Orbit them in the browser, download the files, read the source.",
 };
 
 // The script ships with the model, so the page reads each .sculta source
@@ -21,9 +21,9 @@ export default function ModelsPage() {
 
   return (
     <article>
-      <h1 className="font-heading text-4xl">The model shelf</h1>
+      <h1 className="font-heading text-4xl">Models &amp; scenes</h1>
       <p className="mt-3 text-muted-foreground">
-        Props I modelled with{" "}
+        Models are standalone props I modelled with{" "}
         <a
           href="https://github.com/wrong-nebula/sculta"
           className="text-primary underline decoration-primary/45 underline-offset-3 hover:decoration-current"
@@ -32,13 +32,15 @@ export default function ModelsPage() {
         </a>
         , a headless modeller built for agents. No mouse, no viewport — a script goes in, a
         watertight GLB comes out, and the script is kept beside the model so anyone can rebuild
-        it. Pick a prop, give it a spin, take the file if you like it.
+        it. Scenes combine those models (and sprites) with controls: click through my house
+        floor by floor, or watch me fight slime mobs. Pick one, give it a spin, take the file
+        if you like it.
       </p>
       <div className="mt-8">
         <ModelGallery models={withScripts} />
       </div>
       <p className="mt-8 text-sm text-muted-foreground">
-        More props land here as the shelf grows. The story of the first three is in{" "}
+        More props and scenes land here as the shelf grows. The story of the first three is in{" "}
         <Link
           href="/posts/the-script-ships-with-the-model/"
           className="text-primary underline decoration-primary/45 underline-offset-3 hover:decoration-current"

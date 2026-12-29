@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Code2, Download } from "lucide-react";
-import type { ModelAsset } from "@/lib/models";
+import { Box, Clapperboard, Code2, Download } from "lucide-react";
+import type { ModelAsset, ShelfKind } from "@/lib/models";
 import { cn } from "@/lib/utils";
 import { ModelViewer } from "./model-viewer";
 import { HouseViewer } from "./house-viewer";
@@ -11,15 +11,61 @@ import { BattleViewer } from "./battle-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
-// The shelf: one stage up top, a card per prop below. Picking a card puts
-// that prop on the stage; every card carries its preview, specs, the GLB
-// download and the generating script, because the script ships with the model.
+// The shelf, split in two: Models are standalone props, Scenes combine
+// models/sprites with viewer controls. One stage up top, cards below for
+// the active tab. Picking a card puts it on the stage; every card carries
+// its preview, specs, download and generating script.
+const TABS: { kind: ShelfKind; label: string; hint: string }[] = [
+  { kind: "model", label: "Models", hint: "Standalone props, one GLB each" },
+  { kind: "scene", label: "Scenes", hint: "Combinations with controls — floors, sprites, battles" },
+];
+
 export function ModelGallery({ models }: { models: ModelWithScript[] }) {
-  const [selected, setSelected] = useState(models[models.length - 1]);
+  const [tab, setTab] = useState<ShelfKind>("model");
+  const visible = models.filter((model) => model.kind === tab);
+  const [selected, setSelected] = useState(
+    () => [...models].reverse().find((model) => model.kind === "model") ?? models[models.length - 1],
+  );
   const [scriptOpen, setScriptOpen] = useState(false);
+
+  const pickTab = (kind: ShelfKind) => {
+    setTab(kind);
+    setScriptOpen(false);
+    if (selected.kind !== kind) {
+      const latest = [...models].reverse().find((model) => model.kind === kind);
+      if (latest) setSelected(latest);
+    }
+  };
 
   return (
     <div>
+      <div className="mb-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Shelf sections">
+        {TABS.map(({ kind, label, hint }) => {
+          const count = models.filter((model) => model.kind === kind).length;
+          const active = tab === kind;
+          const Icon = kind === "model" ? Box : Clapperboard;
+          return (
+            <button
+              key={kind}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              title={hint}
+              onClick={() => pickTab(kind)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-md border px-3.5 py-1.5 font-heading text-sm transition-colors",
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
+              )}
+            >
+              <Icon className="size-4" aria-hidden /> {label}
+              <span className={cn("text-xs", active ? "opacity-80" : "text-muted-foreground")}>{count}</span>
+            </button>
+          );
+        })}
+        <span className="text-sm text-muted-foreground">{TABS.find((t) => t.kind === tab)?.hint}</span>
+      </div>
       <section className="rpg-window p-4 pt-6 sm:p-6 sm:pt-7" aria-label={`${selected.name} on stage`}>
         <span className="rpg-nameplate">{selected.name}</span>
         {selected.layers ? (
@@ -84,7 +130,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
       </section>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-        {models.map((model) => {
+        {visible.map((model) => {
           const active = model.slug === selected.slug;
           return (
             <li key={model.slug}>
@@ -111,7 +157,11 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                 />
                 <span className="block p-3.5">
                   <span className="flex items-center gap-1.5 font-heading text-lg leading-tight">
-                    <Box className="size-4 text-primary" aria-hidden />
+                    {model.kind === "scene" ? (
+                      <Clapperboard className="size-4 text-primary" aria-hidden />
+                    ) : (
+                      <Box className="size-4 text-primary" aria-hidden />
+                    )}
                     {model.name}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
