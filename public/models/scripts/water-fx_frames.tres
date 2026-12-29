@@ -1,0 +1,135 @@
+[gd_resource type="SpriteFrames" load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://water-fx-sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water_bolt_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water_bolt_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water_bolt_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water_bolt_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tidal_wave_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tidal_wave_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tidal_wave_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tidal_wave_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bubble_burst_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bubble_burst_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bubble_burst_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bubble_burst_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whirlpool_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whirlpool_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whirlpool_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whirlpool_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 1200, 400, 400)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water_bolt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water_bolt_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water_bolt_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water_bolt_3")
+}],
+"loop": false,
+"name": &"water_bolt",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tidal_wave_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tidal_wave_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tidal_wave_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tidal_wave_3")
+}],
+"loop": false,
+"name": &"tidal_wave",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bubble_burst_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bubble_burst_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bubble_burst_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bubble_burst_3")
+}],
+"loop": false,
+"name": &"bubble_burst",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whirlpool_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whirlpool_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whirlpool_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whirlpool_3")
+}],
+"loop": false,
+"name": &"whirlpool",
+"speed": 10.0
+}]

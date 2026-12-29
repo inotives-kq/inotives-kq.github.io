@@ -1,0 +1,135 @@
+[gd_resource type="SpriteFrames" load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://earth-fx-sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rock_spike_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rock_spike_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rock_spike_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rock_spike_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boulder_drop_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boulder_drop_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boulder_drop_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boulder_drop_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quake_crack_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quake_crack_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quake_crack_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quake_crack_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone_wall_burst_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone_wall_burst_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone_wall_burst_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone_wall_burst_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 1200, 400, 400)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rock_spike_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rock_spike_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rock_spike_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rock_spike_3")
+}],
+"loop": false,
+"name": &"rock_spike",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boulder_drop_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boulder_drop_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boulder_drop_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boulder_drop_3")
+}],
+"loop": false,
+"name": &"boulder_drop",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quake_crack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quake_crack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quake_crack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quake_crack_3")
+}],
+"loop": false,
+"name": &"quake_crack",
+"speed": 10.0}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stone_wall_burst_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stone_wall_burst_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stone_wall_burst_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stone_wall_burst_3")
+}],
+"loop": false,
+"name": &"stone_wall_burst",
+"speed": 10.0
+}]

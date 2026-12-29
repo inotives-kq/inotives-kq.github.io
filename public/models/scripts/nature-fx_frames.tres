@@ -1,0 +1,144 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://nature-fx-sheet.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_1"]
+atlas = ExtResource("1")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_2"]
+atlas = ExtResource("1")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_3"]
+atlas = ExtResource("1")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_1"]
+atlas = ExtResource("1")
+region = Rect2(400, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_2"]
+atlas = ExtResource("1")
+region = Rect2(800, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_3"]
+atlas = ExtResource("1")
+region = Rect2(1200, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_1"]
+atlas = ExtResource("1")
+region = Rect2(400, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_2"]
+atlas = ExtResource("1")
+region = Rect2(800, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_3"]
+atlas = ExtResource("1")
+region = Rect2(1200, 800, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_1"]
+atlas = ExtResource("1")
+region = Rect2(400, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_2"]
+atlas = ExtResource("1")
+region = Rect2(800, 1200, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_3"]
+atlas = ExtResource("1")
+region = Rect2(1200, 1200, 400, 400)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0_3")
+}],
+"loop": false,
+"name": &"vine_lash",
+"speed": 10.0}, {"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_3")
+}],
+"loop": false,
+"name": &"leaf_storm",
+"speed": 10.0}, {"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2_3")
+}],
+"loop": false,
+"name": &"thorn_burst",
+"speed": 10.0}, {"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3_3")
+}],
+"loop": false,
+"name": &"bloom_blast",
+"speed": 10.0
+}]
