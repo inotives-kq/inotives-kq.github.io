@@ -33,7 +33,7 @@ export default function ModelsPage() {
         , a headless modeller built for agents. No mouse, no viewport — a script goes in, a
         watertight GLB comes out, and the script is kept beside the model so anyone can rebuild
         it. Sprites are the 2D sheets on their own — me, my ten mage forms from thunder
-        to dark, the mobs I fight and an attack-effects sheet for every element, one action per row. Scenes combine models and sprites with controls: click through my house floor
+        to dark, the mobs and bosses I fight and an attack-effects sheet for every element, one action per row. Scenes combine models and sprites with controls: click through my house floor
         by floor, or watch me fight slime mobs. Pick one, give it a spin, take the file if
         you like it.
       </p>
