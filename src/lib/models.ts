@@ -36,6 +36,9 @@ export type ModelAsset = {
   // Battle assets render as a 2.5D scene: kq's sprite auto-battling
   // slime mob sprites on procedural voxel grassland.
   battle?: { kqSheet: string; slimeSheet: string };
+  // 2D sprite scenes render an original background with sprite sheets
+  // animated in place (fire mage vs dragon).
+  spriteScene?: { background: string; mageSheet: string; dragonSheet: string; fxSheet: string };
   // Sprite-tab assets render the sheet itself: one row per action,
   // animated cell beside the full sheet.
   sheet?: { sheet: string; actions: { label: string; row: number; fps: number }[] };
@@ -1054,6 +1057,26 @@ export const models: ModelAsset[] = [
         { label: "Void Nova", row: 2, fps: 10 },
         { label: "Hurt/defeat", row: 3, fps: 10 },
       ],
+    },
+  },
+
+  {
+    slug: "fire-mage-dragon-scene",
+    kind: "scene",
+    name: "Fire mage vs dragon",
+    blurb:
+      "Asset #14, a 2D sprite scene: my fire mage form facing the obsidian dragon on a grassy ruin ground, snow mountain and big clouds behind. Built from the shelf's own sheets — fire cast, dragon breath and the fire FX impact between them — over an original side-scrolling background. Pick a moment and watch the sprites move in place.",
+    date: "29 Dec 2026",
+    dimensions: "16:9 · 2D sprite scene",
+    glbKb: "344 KB",
+    glb: "/models/fire-mage-dragon-background.jpg",
+    preview: "/images/models/fire-mage-dragon-scene.jpg",
+    script: "/models/scripts/fire-mage-dragon-scene.json",
+    spriteScene: {
+      background: "/models/fire-mage-dragon-background.jpg",
+      mageSheet: "/models/kq-fire-mage-sheet.png",
+      dragonSheet: "/models/obsidian-dragon-sheet.png",
+      fxSheet: "/models/fire-fx-sheet.png",
     },
   },
 ];

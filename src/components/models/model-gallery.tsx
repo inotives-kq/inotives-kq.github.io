@@ -9,6 +9,7 @@ import { HouseViewer } from "./house-viewer";
 import { SpriteViewer } from "./sprite-viewer";
 import { BattleViewer } from "./battle-viewer";
 import { SpriteSheetViewer } from "./sprite-sheet-viewer";
+import { SpriteSceneViewer } from "./sprite-scene-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
@@ -73,6 +74,15 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
         <span className="rpg-nameplate">{selected.name}</span>
         {selected.layers ? (
           <HouseViewer key={selected.slug} layers={selected.layers} name={selected.name} />
+        ) : selected.spriteScene ? (
+          <SpriteSceneViewer
+            key={selected.slug}
+            background={selected.spriteScene.background}
+            mageSheet={selected.spriteScene.mageSheet}
+            dragonSheet={selected.spriteScene.dragonSheet}
+            fxSheet={selected.spriteScene.fxSheet}
+            name={selected.name}
+          />
         ) : selected.battle ? (
           <BattleViewer key={selected.slug} kqSheet={selected.battle.kqSheet} slimeSheet={selected.battle.slimeSheet} name={selected.name} />
         ) : selected.sheet ? (
@@ -87,8 +97,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           {[
             ["Made", selected.date],
             ["Size", selected.dimensions],
-            [selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
-            selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
+            [selected.spriteScene ? "Background" : selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
+            selected.spriteScene ? ["Sprites", "Mage · dragon · FX"] : selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -102,7 +112,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
             download
             className="inline-flex items-center gap-1.5 rounded-md bg-ribbon px-3 py-1.5 font-heading text-sm text-white transition-opacity hover:opacity-85"
           >
-            <Download className="size-4" aria-hidden /> {selected.sprite || selected.battle || selected.sheet ? "Download sprite sheet" : "Download GLB"}
+            <Download className="size-4" aria-hidden /> {selected.spriteScene ? "Download background" : selected.sprite || selected.battle || selected.sheet ? "Download sprite sheet" : "Download GLB"}
           </a>
           <button
             type="button"
@@ -172,7 +182,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                     {model.name}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {model.date} · {model.dimensions} · {model.sprite || model.battle || model.sheet ? "Sheet" : "GLB"} {model.glbKb}
+                    {model.date} · {model.dimensions} · {model.spriteScene ? "Background" : model.sprite || model.battle || model.sheet ? "Sheet" : "GLB"} {model.glbKb}
                   </span>
                   <span className="mt-1.5 block text-sm text-muted-foreground">
                     {active ? "On stage ↑" : "Put it on stage"}

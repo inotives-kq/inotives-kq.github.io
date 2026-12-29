@@ -1,0 +1,14 @@
+{
+  "name": "Fire mage vs dragon",
+  "kind": "2d-sprite-scene",
+  "background": "/models/fire-mage-dragon-background.jpg",
+  "backgroundNote": "Original image-model background in a side-scrolling layout: snow mountain, cumulus clouds, pine and bush framing, ruins, grassy fighting ground, stone-block cliff below.",
+  "sprites": [
+    { "sheet": "/models/kq-fire-mage-sheet.png", "row": 1, "action": "Fire cast", "position": "left, feet on the grass line" },
+    { "sheet": "/models/obsidian-dragon-sheet.png", "row": 2, "action": "Dragon breath", "position": "right, flipped to face kq" },
+    { "sheet": "/models/fire-fx-sheet.png", "row": 0, "action": "Fireball impact", "position": "between the two flames" }
+  ],
+  "modes": ["Fire clash", "Fire cast", "Dragon breath"],
+  "frameMs": 140,
+  "reducedMotion": "starts paused"
+}
