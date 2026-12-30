@@ -41,7 +41,9 @@ export type ModelAsset = {
   spriteScene?: { background: string; mageSheet: string; dragonSheet: string; fxSheet: string };
   // Pixel scenes are authored at native low resolution and shown with
   // nearest-neighbour integer scaling (New Year fireworks, 320×180).
-  pixelScene?: { image: string };
+  // Animated ones ship a sprite sheet of native frames (4×4) that the
+  // viewer steps in place.
+  pixelScene?: { sheet: string; frames: number; fps: number };
   // Sprite-tab assets render the sheet itself: one row per action,
   // animated cell beside the full sheet.
   sheet?: { sheet: string; actions: { label: string; row: number; fps: number }[] };
@@ -1088,13 +1090,13 @@ export const models: ModelAsset[] = [
     kind: "scene",
     name: "New Year fireworks",
     blurb:
-      "Asset #15, a true-pixel scene for New Year's Eve: fireworks over a torii gate with lanterns, a crescent moon, and a slime in a party hat waiting on the path. Authored at native 320×180 with a limited palette — no smoothing, every pixel placed on the grid. The generating Python script ships with it.",
+      "Asset #15, an animated true-pixel scene for New Year's Eve: fireworks launch, burst and fall as embers over a torii gate with flickering lanterns, a crescent moon, and a slime in a party hat bobbing on the path. Sixteen native 320×180 sprite frames in a 4×4 sheet, stepped at 8 fps with no smoothing — every pixel placed on the grid. The generating Python script ships with it.",
     date: "30 Dec 2026",
-    dimensions: "320×180 native · pixel scene",
-    glbKb: "5.3 KB",
-    glb: "/models/new-year-fireworks.png",
+    dimensions: "320×180 · 16 frames · pixel scene",
+    glbKb: "44.5 KB",
+    glb: "/models/new-year-fireworks-sheet.png",
     preview: "/images/models/new-year-fireworks.png",
     script: "/models/scripts/make_new_year_fireworks.py",
-    pixelScene: { image: "/models/new-year-fireworks.png" },
+    pixelScene: { sheet: "/models/new-year-fireworks-sheet.png", frames: 16, fps: 8 },
   },
 ];
