@@ -12,10 +12,16 @@ export function SpriteSheetViewer({
   sheet,
   name,
   actions,
+  cols = 4,
+  rows = 4,
+  pixelated = false,
 }: {
   sheet: string;
   name: string;
   actions: SheetAction[];
+  cols?: number;
+  rows?: number;
+  pixelated?: boolean;
 }) {
   const [action, setAction] = useState(actions[0]);
   const [frame, setFrame] = useState(0);
@@ -28,38 +34,40 @@ export function SpriteSheetViewer({
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(
-      () => setFrame((f) => (f + 1) % 4),
+      () => setFrame((f) => (f + 1) % cols),
       1000 / action.fps,
     );
     return () => window.clearInterval(id);
-  }, [action, paused]);
+  }, [action, paused, cols]);
 
   return (
     <div>
       <div className="grid items-center gap-4 sm:grid-cols-2">
         <div
           role="img"
-          aria-label={`${name}, ${action.label} animation, frame ${frame + 1} of 4`}
+          aria-label={`${name}, ${action.label} animation, frame ${frame + 1} of ${cols}`}
           className="mx-auto aspect-square w-full max-w-80 rounded-lg border"
           style={{
             backgroundImage: `url(${sheet})`,
-            backgroundSize: "400% 400%",
-            backgroundPosition: `${(frame / 3) * 100}% ${(action.row / 3) * 100}%`,
+            backgroundSize: `${cols * 100}% ${rows * 100}%`,
+            backgroundPosition: `${cols > 1 ? (frame / (cols - 1)) * 100 : 0}% ${rows > 1 ? (action.row / (rows - 1)) * 100 : 0}%`,
             backgroundRepeat: "no-repeat",
             backgroundColor: "#2a2438",
+            imageRendering: pixelated ? "pixelated" : undefined,
           }}
         />
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element -- the sheet itself */}
           <img
             src={sheet}
-            alt={`Full sprite sheet for ${name}: four rows of four frames`}
+            alt={`Full sprite sheet for ${name}: ${rows} row${rows === 1 ? "" : "s"} of ${cols} frames`}
             width={640}
-            height={640}
-            className="mx-auto aspect-square w-full max-w-80 rounded-lg border bg-[#2a2438] object-contain"
+            height={Math.round((640 * rows) / cols)}
+            className="mx-auto w-full max-w-80 rounded-lg border bg-[#2a2438] object-contain"
+            style={{ aspectRatio: `${cols} / ${rows}`, imageRendering: pixelated ? "pixelated" : undefined }}
           />
           <figcaption className="mt-2 text-center text-xs text-muted-foreground">
-            The full sheet — one action per row, four frames each
+            The full sheet — one action per row, {cols} frames each
           </figcaption>
         </figure>
       </div>

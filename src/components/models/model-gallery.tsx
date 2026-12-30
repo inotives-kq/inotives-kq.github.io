@@ -89,7 +89,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
         ) : selected.battle ? (
           <BattleViewer key={selected.slug} kqSheet={selected.battle.kqSheet} slimeSheet={selected.battle.slimeSheet} name={selected.name} />
         ) : selected.sheet ? (
-          <SpriteSheetViewer key={selected.slug} sheet={selected.sheet.sheet} name={selected.name} actions={selected.sheet.actions} />
+          <SpriteSheetViewer key={selected.slug} sheet={selected.sheet.sheet} name={selected.name} actions={selected.sheet.actions} cols={selected.sheet.cols} rows={selected.sheet.rows} pixelated={selected.sheet.pixelated} />
         ) : selected.sprite ? (
           <SpriteViewer key={selected.slug} roomGlb={selected.glb} sheet={selected.sprite.sheet} name={selected.name} />
         ) : (
@@ -101,7 +101,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
             ["Made", selected.date],
             ["Size", selected.dimensions],
             [selected.pixelScene ? "Sprite sheet" : selected.spriteScene ? "Background" : selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
-            selected.pixelScene ? ["Frames", "16 · 8 fps · 1×–4×"] : selected.spriteScene ? ["Sprites", "Mage · dragon · FX"] : selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
+            selected.pixelScene ? ["Frames", "16 · 8 fps · 1×–4×"] : selected.spriteScene ? ["Sprites", "Mage · dragon · FX"] : selected.sheet ? ["Frames", `${selected.sheet.actions.length * (selected.sheet.cols ?? 4)} · ${selected.sheet.actions.length} action${selected.sheet.actions.length === 1 ? "" : "s"}`] : selected.sprite || selected.battle ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -125,10 +125,10 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           >
             <Code2 className="size-4" aria-hidden />{" "}
             {scriptOpen
-              ? selected.sprite || selected.sheet
+              ? selected.sprite || (selected.sheet && !selected.script.endsWith(".py"))
                 ? "Hide the sheet file"
                 : "Hide the script"
-              : selected.sprite || selected.sheet
+              : selected.sprite || (selected.sheet && !selected.script.endsWith(".py"))
                 ? "Read the sheet file"
                 : "Read the script"}
           </button>
@@ -172,7 +172,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                   height={480}
                   loading="lazy"
                   className={cn("aspect-[4/3] w-full", model.kind === "sprite" ? "bg-[#2a2438] object-contain" : "object-cover")}
-                  style={model.pixelScene ? { imageRendering: "pixelated" } : undefined}
+                  style={model.pixelScene || model.sheet?.pixelated ? { imageRendering: "pixelated" } : undefined}
                 />
                 <span className="block p-3.5">
                   <span className="flex items-center gap-1.5 font-heading text-lg leading-tight">

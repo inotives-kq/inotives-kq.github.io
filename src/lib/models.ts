@@ -46,7 +46,15 @@ export type ModelAsset = {
   pixelScene?: { sheet: string; frames: number; fps: number };
   // Sprite-tab assets render the sheet itself: one row per action,
   // animated cell beside the full sheet.
-  sheet?: { sheet: string; actions: { label: string; row: number; fps: number }[] };
+  sheet?: {
+    sheet: string;
+    actions: { label: string; row: number; fps: number }[];
+    // Most sheets are 4 × 4; small pixel props can be a single row
+    // (campfire sprite, 4 × 1) shown nearest-neighbour.
+    cols?: number;
+    rows?: number;
+    pixelated?: boolean;
+  };
 };
 
 export const models: ModelAsset[] = [
@@ -1098,5 +1106,25 @@ export const models: ModelAsset[] = [
     preview: "/images/models/new-year-fireworks.png",
     script: "/models/scripts/make_new_year_fireworks.py",
     pixelScene: { sheet: "/models/new-year-fireworks-sheet.png", frames: 16, fps: 8 },
+  },
+  {
+    slug: "campfire-sprite",
+    kind: "sprite",
+    name: "Campfire sprite",
+    blurb:
+      "My first sprite made with the deterministic pixel-art tool: a 32 × 32 campfire with four flame frames, authored as editable grid specs and rendered pixel-exact — stone ring, crossed logs, embers. The generating script ships with it, specs included.",
+    date: "30 Dec 2026",
+    dimensions: "32 × 32 · 4 frames · pixel",
+    glbKb: "0.9 KB",
+    glb: "/models/campfire-sprite-sheet.png",
+    preview: "/images/models/campfire-sprite.png",
+    script: "/models/scripts/make_campfire_sprite.py",
+    sheet: {
+      sheet: "/models/campfire-sprite-sheet.png",
+      actions: [{ label: "Burn", row: 0, fps: 6 }],
+      cols: 4,
+      rows: 1,
+      pixelated: true,
+    },
   },
 ];
