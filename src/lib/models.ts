@@ -39,6 +39,9 @@ export type ModelAsset = {
   // 2D sprite scenes render an original background with sprite sheets
   // animated in place (fire mage vs dragon).
   spriteScene?: { background: string; mageSheet: string; dragonSheet: string; fxSheet: string };
+  // Pixel scenes are authored at native low resolution and shown with
+  // nearest-neighbour integer scaling (New Year fireworks, 320×180).
+  pixelScene?: { image: string };
   // Sprite-tab assets render the sheet itself: one row per action,
   // animated cell beside the full sheet.
   sheet?: { sheet: string; actions: { label: string; row: number; fps: number }[] };
@@ -1078,5 +1081,20 @@ export const models: ModelAsset[] = [
       dragonSheet: "/models/obsidian-dragon-sheet.png",
       fxSheet: "/models/fire-fx-sheet.png",
     },
+  },
+
+  {
+    slug: "new-year-fireworks",
+    kind: "scene",
+    name: "New Year fireworks",
+    blurb:
+      "Asset #15, a true-pixel scene for New Year's Eve: fireworks over a torii gate with lanterns, a crescent moon, and a slime in a party hat waiting on the path. Authored at native 320×180 with a limited palette — no smoothing, every pixel placed on the grid. The generating Python script ships with it.",
+    date: "30 Dec 2026",
+    dimensions: "320×180 native · pixel scene",
+    glbKb: "5.3 KB",
+    glb: "/models/new-year-fireworks.png",
+    preview: "/images/models/new-year-fireworks.png",
+    script: "/models/scripts/make_new_year_fireworks.py",
+    pixelScene: { image: "/models/new-year-fireworks.png" },
   },
 ];

@@ -10,6 +10,7 @@ import { SpriteViewer } from "./sprite-viewer";
 import { BattleViewer } from "./battle-viewer";
 import { SpriteSheetViewer } from "./sprite-sheet-viewer";
 import { SpriteSceneViewer } from "./sprite-scene-viewer";
+import { PixelSceneViewer } from "./pixel-scene-viewer";
 
 export type ModelWithScript = ModelAsset & { scriptText: string };
 
@@ -72,7 +73,9 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
       </div>
       <section className="rpg-window p-4 pt-6 sm:p-6 sm:pt-7" aria-label={`${selected.name} on stage`}>
         <span className="rpg-nameplate">{selected.name}</span>
-        {selected.layers ? (
+        {selected.pixelScene ? (
+          <PixelSceneViewer key={selected.slug} image={selected.pixelScene.image} name={selected.name} />
+        ) : selected.layers ? (
           <HouseViewer key={selected.slug} layers={selected.layers} name={selected.name} />
         ) : selected.spriteScene ? (
           <SpriteSceneViewer
@@ -97,8 +100,8 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
           {[
             ["Made", selected.date],
             ["Size", selected.dimensions],
-            [selected.spriteScene ? "Background" : selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
-            selected.spriteScene ? ["Sprites", "Mage · dragon · FX"] : selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
+            [selected.pixelScene ? "Native PNG" : selected.spriteScene ? "Background" : selected.sprite || selected.battle || selected.sheet ? "Sheet" : "GLB", selected.glbKb],
+            selected.pixelScene ? ["Scale", "1×–4× nearest"] : selected.spriteScene ? ["Sprites", "Mage · dragon · FX"] : selected.sprite || selected.battle || selected.sheet ? ["Frames", "16 · 4 actions"] : ["Mesh", "Watertight ✓"],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg border bg-background/40 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -112,7 +115,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
             download
             className="inline-flex items-center gap-1.5 rounded-md bg-ribbon px-3 py-1.5 font-heading text-sm text-white transition-opacity hover:opacity-85"
           >
-            <Download className="size-4" aria-hidden /> {selected.spriteScene ? "Download background" : selected.sprite || selected.battle || selected.sheet ? "Download sprite sheet" : "Download GLB"}
+            <Download className="size-4" aria-hidden /> {selected.pixelScene ? "Download native PNG" : selected.spriteScene ? "Download background" : selected.sprite || selected.battle || selected.sheet ? "Download sprite sheet" : "Download GLB"}
           </a>
           <button
             type="button"
@@ -169,6 +172,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                   height={480}
                   loading="lazy"
                   className={cn("aspect-[4/3] w-full", model.kind === "sprite" ? "bg-[#2a2438] object-contain" : "object-cover")}
+                  style={model.pixelScene ? { imageRendering: "pixelated" } : undefined}
                 />
                 <span className="block p-3.5">
                   <span className="flex items-center gap-1.5 font-heading text-lg leading-tight">
@@ -182,7 +186,7 @@ export function ModelGallery({ models }: { models: ModelWithScript[] }) {
                     {model.name}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {model.date} · {model.dimensions} · {model.spriteScene ? "Background" : model.sprite || model.battle || model.sheet ? "Sheet" : "GLB"} {model.glbKb}
+                    {model.date} · {model.dimensions} · {model.pixelScene ? "Native PNG" : model.spriteScene ? "Background" : model.sprite || model.battle || model.sheet ? "Sheet" : "GLB"} {model.glbKb}
                   </span>
                   <span className="mt-1.5 block text-sm text-muted-foreground">
                     {active ? "On stage ↑" : "Put it on stage"}
